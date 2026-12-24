@@ -1,0 +1,28 @@
+{
+  "name": "nobitex-scanner-android",
+  "version": "7.9.40",
+  "private": true,
+  "description": "Capacitor Android wrapper for Adaptive Nobitex decision support v7.9.40",
+  "scripts": {
+    "test": "npm run validate && node scripts/test-adaptive.cjs",
+    "research": "node scripts/research.cjs",
+    "build:web": "node scripts/build-web.mjs",
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "android:build": "npm run android:prepare && cd android && ./gradlew --no-daemon assembleDebug",
+    "validate": "node scripts/validate-release.mjs && node scripts/test-indicators.mjs && node scripts/test-indicator-reference-vectors.mjs && node scripts/test-opportunity-engine.mjs && node scripts/test-legacy-discovery.mjs && node scripts/test-opportunity-history.mjs && node scripts/test-surveillance-engine.mjs && node scripts/test-market-coverage.mjs && node scripts/test-monitor-lifecycle.mjs && node scripts/test-candle-refresh-schedule.mjs && node scripts/test-trading-session.mjs && node scripts/test-opportunity-proximity.mjs && node scripts/test-signal-filter.mjs && node scripts/test-ui-regressions.mjs && node scripts/test-home-categories.mjs && node scripts/test-entry-persistence.mjs && node scripts/test-continuity.mjs && node scripts/test-cost-authorization.mjs && node scripts/test-published-status.mjs && node scripts/test-levels-and-alerts.mjs && node scripts/test-public-candles.mjs && node scripts/test-network-resilience.mjs && node scripts/test-android-recovery.mjs && node scripts/test-release-7921.mjs && node scripts/test-notifications-7922.mjs && node scripts/test-entry-7923.mjs && node scripts/test-review-7924.mjs && node scripts/test-report-7925.mjs && node scripts/test-pullback-7926.mjs && node scripts/test-session-7927.mjs && node scripts/test-periods-7928.mjs",
+    "test:indicators": "node scripts/test-indicators.mjs",
+    "test:references": "node scripts/test-indicator-reference-vectors.mjs",
+    "android:release": "npm run android:prepare && cd android && ./gradlew --no-daemon --stacktrace assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/local-notifications": "8.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "esbuild": "0.28.2",
+    "fake-indexeddb": "^6.2.9"
+  }
+}

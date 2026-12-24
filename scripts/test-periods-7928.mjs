@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import '../web/review.js';
+const R=globalThis.NobitexReview, t=Date.UTC(2026,11,17,21,10);
+const sample=at=>({row:{symbol:'TST',executionEligible:false,surveillanceEligible:true,technicalEntryTriggerDetected:false,at}});
+const data=[sample(t+1200),{row:{at:t-1000}},sample(t),sample(undefined),sample(t+300)];
+const live={at:t+5000,rows:[]};
+const report=R.diagnostics(live,data), p=report.periods;
+assert.equal(p.timeZone,'Asia/Tehran');assert.equal(p.liveAt,live.at);
+assert.deepEqual(p.samples,{startAt:t,endAt:t+1200,count:4,undated:1});
+assert.deepEqual(p.history,{startAt:t-1000,endAt:t+1200,count:5,undated:1});
+assert.equal(report.compatible,p.samples.count);
+assert.deepEqual(R.timeRange([]),{startAt:null,endAt:null,count:0,undated:0});
+assert.equal(R.timeRange([0,null,Infinity,-1,1e18,'x'].map(at=>({at}))).undated,6);
+assert.match(R.rangeHTML('test',p.samples),/۰۰:۴۰:۰۰/);
+assert.match(R.rangeHTML('test',p.samples),/بدون تاریخ: 1/);
+assert.match(R.rangeHTML('test',R.timeRange([])),/هنوز/);
+assert.match(R.rangeHTML('test',R.timeRange([{},{}])),/زمان ثبت مشخص نیست · بدون تاریخ: 2/);
+assert.match(R.sessionHTML({state:'waiting'}),/تأیید نشده/);
+assert.doesNotMatch(R.sessionHTML({state:'unknown'}),/ادامه دارد/);
+const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const src=read('web/app.js'),end=src.indexOf("if(document.readyState==='loading')");
+let now=t,mode='enabled',permission='prompt';const store=new Map(),posted=[];
+const ln={checkPermissions:async()=>({display:permission}),requestPermissions:async()=>({display:permission='granted'}),
+  schedule:async({notifications})=>{posted.push(...notifications);return {notifications:mode==='empty'?[]:notifications}}};
+const bridge={isAndroid:true,getBackgroundMonitorStatus:async()=>({active:true,entryChannel:mode==='empty'?'enabled':mode,startedAt:t}),
+  notifyEntry(){throw Error('must not publish an entry')}};
+const window={addEventListener(){},Capacitor:{Plugins:{LocalNotifications:ln}},NobitexNativeBridge:bridge};
+const document={hidden:false,addEventListener(){},getElementById:()=>({addEventListener(){},classList:{toggle(){}},setAttribute(){}})};
+const ctx=vm.createContext({window,document,navigator:{onLine:true},location:{pathname:'/mobile-index.html'},URL,console,setTimeout,clearTimeout,
+  Date:class extends Date{static now(){return now}},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}});
+vm.runInContext(src.slice(0,end)+`\nwindow.run=code=>eval(code);})();`,ctx);
+const run=window.run,send=()=>run('sendTestNotification()');
+assert.equal(await send(),'sent');await run('restoreEntryAlerts()');assert.equal(run('notif.enabled'),false);
+assert.equal(posted[0].extra.test,true);assert.ok(!posted[0].extra.symbol);assert.equal(posted[0].channelId,'nobitex_entry_alerts');
+assert.match(posted[0].body,/سیگنال ورود نیست/);assert.ok(posted[0].id>2147483000);
+mode='channel';assert.equal(await send(),'channel');permission='denied';assert.equal(await send(),'permission');
+permission='granted';bridge.serviceOwned=true;assert.equal(await send(),'unavailable');assert.equal(posted.length,1);
+bridge.serviceOwned=false;mode='quiet';run("notif.enabled=true;LS('nb5:entryAlerts','1')");assert.equal(await send(),'quiet');
+assert.equal(run('notif.enabled'),true);assert.equal(store.get('nb5:entryAlerts'),'1');
+mode='empty';await assert.rejects(send(),/receipt/);assert.equal(posted.length,3);
+window.NobitexNativeBridge=null;window.Notification={permission:'granted'};
+ctx.navigator.serviceWorker={register:async()=>({active:true,showNotification:async(title,opts)=>posted.push({title,...opts})})};
+assert.equal(await send(),'sent');assert.equal(posted.at(-1).data.mobile,true);assert.equal(posted.at(-1).data.test,true);
+assert.ok(!posted.at(-1).data.symbol);window.Notification.permission='denied';assert.equal(await send(),'permission');
+window.isSecureContext=false;assert.equal(await send(),'insecure');assert.equal(posted.length,4);
+run('setWebSession(true)');now+=100;run('setWebSession(true);setWebSession(false)');now+=100;run('setWebSession(false)');
+assert.equal(run('webSession.startedAt'),t);assert.equal(run('webSession.endedAt'),t+100);
+run('setWebSession(true)');assert.equal(run('webSession.previousStart'),t);assert.equal(run('webSession.previousEnd'),t+100);
+assert.equal(run('webSession.startedAt'),now);assert.equal(run('webSession.endedAt'),null);
+const service=read('native/android/MarketMonitorService.java');
+assert.match(service,/if \(!requested\(context\) \|\| prefs.getLong\(KEY_STARTED, 0L\) <= 0L\)/);
+assert.match(service,/putLong\(KEY_PREVIOUS_START, startedAt\).putLong\(KEY_PREVIOUS_END, System.currentTimeMillis\(\)\)/);
+assert.match(service,/public static long\[\] sessionTimes\(Context context\)/);
+assert.ok(read('native/android/NobitexNativePlugin.java').includes('MarketMonitorService.sessionTimes(getContext())'));
+for(const k of ['startedAt','previousStart','previousEnd']){
+  assert.ok(read('native/android/NobitexNativePlugin.java').includes(`result.put("${k}"`));assert.ok(read('src/native-bridge.js').includes(`result?.${k}`));
+}
+console.log('7.9.30 passed: Tehran ranges, unsorted/undated/legacy samples, web sessions, manual PWA and Android test paths, denied/blocked/quiet/missing receipt, preference restore. Android persistence checked statically.');

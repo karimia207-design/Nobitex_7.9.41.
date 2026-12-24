@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {indexedDB} from 'fake-indexeddb';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+function client(){const window={};vm.runInNewContext(read('web/signal39.js'),{window,indexedDB});return window.Signal39}
+const a=client(),b=client(),src=read('web/app.js');
+const fn=name=>vm.runInNewContext('('+src.match(new RegExp('function '+name+'\\([^]*?\\n}'))[0]+')');
+const show=fn('formatPrice'),copy=fn('levelPrice');
+const p={feeRate:.0012,sellFeeRate:.0012,slippageRate:0,costAssumptionsConfirmed:true,minRR:2,maxSpread:.0036};
+const now=Date.now(),op={coin:{nobitexSymbol:'CATIUSDT',quoteAt:now},triggerReady:true,executionEligible:true,state:'ready',triggerCandleAt:now-300000,entryReference:.03805,target:.03902,stopLoss:.03708,spread:0,rrNet:3,positionSize:100};
+const check=()=>a.snapshot(op,p,show,copy);
+assert.equal(check(),null,'CATI must fail even with a stale high RR');
+const zero={...p,feeRate:0,sellFeeRate:0};
+assert.ok(a.evaluate(1,1.02008,.989961,0,zero,show,copy).rr>=2);
+assert.ok(a.evaluate(1,1.020081,.98996,0,zero,x=>x.toFixed(3),copy).rr>=2);
+assert.equal(a.evaluate(1,1.00004,.99999,0,zero,show,copy),null);
+assert.ok(a.evaluate(1,1.02011,.989949,0,zero,show,copy).rr<2,'rounded RR below threshold');
+op.target=.042;const s=check();assert.ok(s.checkedRR>2);
+assert.deepEqual((await Promise.all([a.claim(s),b.claim(s)])).sort(),[false,true]);
+s.target=99;await b.append(s.id,'opened');const data=await client().report();
+assert.equal(data.signals.length,1);assert.equal(data.signals[0].target,.042);
+assert.equal(data.events.map(e=>e.type).join(','),'persisted,opened');
+assert.equal(a.outcome(10,2,.1,11,.2),1.7);
+assert.throws(()=>a.outcome(10,-1,.1,11,.2));
+op.coin.quoteAt-=16000;assert.equal(check(),null);
+for(const file of ['web/index.html','web/mobile-index.html','web/sw.js','scripts/build-web.mjs','native/android/BackgroundScanner.java'])assert.match(read(file),/signal39/);
+console.log('v39: precision, CATI rejection, expiry, atomic duplicate claim, reload, event separation and net result passed');

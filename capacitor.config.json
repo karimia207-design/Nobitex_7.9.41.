@@ -1,0 +1,10 @@
+{
+  "appId": "ir.nobitex.scanner",
+  "appName": "سامانه نوسان‌گیری نوبیتکس",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "android": { "webContentsDebuggingEnabled": false },
+  "server": {
+    "androidScheme": "https"
+  }
+}

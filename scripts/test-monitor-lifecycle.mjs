@@ -1,0 +1,24 @@
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const source=await readFile(path.join(root,'web/app.js'),'utf8');
+function extract(name){const start=source.indexOf(`function ${name}(`);if(start<0)throw new Error(`Missing ${name}`);const tail=source.slice(start),next=tail.slice(1).search(/\n(?:async\s+)?function\s+[A-Za-z_$][\w$]*\s*\(/);return tail.slice(0,next<0?tail.length:next+1);}
+const context=vm.createContext({Number,Math,Date,JSON,Object,String,console});
+vm.runInContext(extract('clampScore')+'\n'+extract('reconcileTriggerMonitoring')+'\n'+extract('monitorQueueScore')+'\n'+extract('compareMonitorQueueCandidates'),context);
+const valid={valid:true,status:'valid'},missing={valid:false,status:'not_loaded'};
+let record={tfMap:{},triggerMonitoring:{active:true,queueState:'active',status:'valid',at:10}};
+let next=context.reconcileTriggerMonitoring(record,{surveillanceEligible:false,surveillanceReasons:['Snapshot نامعتبر']},valid,valid,100);
+if(next.triggerMonitoring.active!==false||next.triggerMonitoring.queueState!=='ineligible'||!next.triggerMonitoring.endReason.includes('Snapshot'))throw new Error('Ineligible monitor was not deactivated and released');
+record={tfMap:{},triggerMonitoring:{active:false,queueState:'queued',status:'queued',queuedAt:10}};
+next=context.reconcileTriggerMonitoring(record,{surveillanceEligible:true},valid,missing,200);
+if(next.triggerMonitoring.queueState!=='queued'||next.triggerMonitoring.active!==false)throw new Error('Eligible but incomplete timeframe data must remain queued');
+next=context.reconcileTriggerMonitoring(record,{surveillanceEligible:true},valid,valid,300);
+if(next.triggerMonitoring.queueState!=='active'||next.triggerMonitoring.active!==true)throw new Error('Valid 5m/15m frames must activate surveillance');
+const a={coin:{bestAsk:100,price:100},op:{tradeabilityScore:80,opportunityScore:75,discovery:{supportDistance:1.4,resistanceRoom:3}},lastMonitorAt:0};
+const b={coin:{bestAsk:100,price:100},op:{tradeabilityScore:40,opportunityScore:50,discovery:{supportDistance:4,resistanceRoom:.5}},lastMonitorAt:0};
+if(!(context.monitorQueueScore(a)>context.monitorQueueScore(b)))throw new Error('Queue ranking must prefer higher tradeability/discovery/proximity');
+const older={...b,lastMonitorAt:100},newer={...a,lastMonitorAt:200};
+if(context.compareMonitorQueueCandidates(older,newer)>=0)throw new Error('Oldest queued symbol must retain fair-queue priority');
+console.log('Monitor lifecycle checks passed: ineligible release, queued/active states, tradeability ranking and starvation-resistant oldest-first ordering.');

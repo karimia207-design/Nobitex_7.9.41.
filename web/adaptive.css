@@ -1,0 +1,41 @@
+/* Scoped: legacy scanner, dialogs and sticky mobile controls stay independent. */
+#adaptiveDesk{--ad-edge:#304861;--ad-text:#ecf4ff;--ad-soft:#b9cce0;--ad-accent:#65edd0;min-width:0;max-width:100%;margin:10px 0;direction:rtl;font-size:14px;line-height:1.85;color:var(--ad-text);overflow-wrap:anywhere}
+#adaptiveDesk *,#adaptiveDesk *:before{box-sizing:border-box;min-width:0}
+#adaptiveDesk details{margin:10px 0;border:1px solid var(--ad-edge);border-radius:14px;background:#101f30;color:var(--ad-text);padding:0 12px}
+#adaptiveDesk #ad-panel{border-color:#356a75;background:linear-gradient(120deg,#0d1b2d,#112a36)}
+#adaptiveDesk summary{min-height:48px;line-height:1.7;padding:12px 0;cursor:pointer;font-weight:650;text-align:right;white-space:normal}
+#adaptiveDesk #ad-panel>summary{font-size:1.05rem;color:var(--ad-accent)}
+#adaptiveDesk small{color:var(--ad-soft);font-size:.81rem;font-weight:400}
+#adaptiveDesk summary small{margin-inline-start:10px}
+#adaptiveDesk details[open]>summary{border-bottom:1px solid var(--ad-edge);margin-bottom:10px}
+#adaptiveDesk .ad-bar{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:10px 0}
+#adaptiveDesk .ad-bar label{display:grid;flex:1 1 130px;gap:3px;color:var(--ad-soft)}
+#adaptiveDesk :is(input:not([type=checkbox]),select,button){border:1px solid #405970;border-radius:9px;color:var(--ad-text);background:#0b1928;padding:8px 10px;min-height:44px;max-width:100%;font:inherit;white-space:normal;line-height:1.65;height:auto}
+#adaptiveDesk :is(input:not([type=checkbox]),label select){width:100%}
+#adaptiveDesk input[type=checkbox]{height:20px;width:20px;vertical-align:middle;accent-color:var(--ad-accent)}
+#adaptiveDesk button{cursor:pointer;font-weight:550}
+#adaptiveDesk button:disabled{opacity:.56;cursor:default}
+#adaptiveDesk button:hover:not(:disabled),#adaptiveDesk .ad-active{background:#153c46;border-color:var(--ad-accent)}
+#adaptiveDesk :focus-visible{outline:2px solid #fdd995;outline-offset:2px}
+#adaptiveDesk #ad-start,#adaptiveDesk #ad-enter{background:var(--ad-accent);color:#082730}
+#adaptiveDesk .ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:6px;margin:10px 0}
+#adaptiveDesk .ad-grid>div{border:1px solid var(--ad-edge);background:#102438;border-radius:10px;padding:8px 10px;display:grid;gap:3px}
+#adaptiveDesk .ad-grid b{font-size:1rem;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+#adaptiveDesk .ad-columns{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr);gap:12px}
+#adaptiveDesk #ad-list{display:grid;gap:5px;overflow:auto;max-height:490px}
+#adaptiveDesk .ad-item{display:grid;width:100%;text-align:right;grid-template-columns:1fr auto;gap:4px}
+#adaptiveDesk .ad-item span{grid-row:2;grid-column:1/-1;font-size:.84rem;color:var(--ad-soft)}
+#adaptiveDesk em{font-style:normal}
+#adaptiveDesk :is(.ad-late,.ad-veto){color:#ffa6a9}
+#adaptiveDesk .ad-stale{color:#c4cddd}
+#adaptiveDesk .ad-watch{color:#ffd27f}
+#adaptiveDesk :is(.ad-candidate,.ad-confirmed){color:var(--ad-accent)}
+#adaptiveDesk :is(#ad-progress,#ad-detail,#ad-health,#ad-log,#ad-summary){white-space:pre-line;border-radius:10px;padding:10px;background:#0c1a29;margin:6px 0;color:#d3e4f6}
+#adaptiveDesk #ad-detail{white-space:normal}
+#adaptiveDesk .ad-matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:6px;margin:10px 0}
+#adaptiveDesk .ad-matrix>div{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid var(--ad-edge);border-radius:10px}
+#adaptiveDesk .ad-matrix span{color:#96e6db;font-size:.83rem}
+#adaptiveDesk p{margin:10px 0;color:var(--ad-soft)}
+#adaptiveDesk .ad-in{padding-bottom:4px}
+#adaptiveDesk [hidden],details.nbx-api-disclosure[hidden]{display:none!important}
+@media(max-width:760px){#adaptiveDesk .ad-columns{grid-template-columns:minmax(0,1fr)}#adaptiveDesk #ad-list{max-height:248px}#adaptiveDesk summary small{display:block;margin:2px 0 0}#adaptiveDesk .ad-bar>*{flex:1 1 110px}#adaptiveDesk details{padding-inline:8px}#adaptiveDesk #ad-panel{padding-inline:9px}#adaptiveDesk .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#adaptiveDesk .ad-grid>div{padding:6px}#adaptiveDesk #ad-detail{padding:8px}#adaptiveDesk .ad-item b{direction:ltr;text-align:right}}

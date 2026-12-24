@@ -1,0 +1,64 @@
+/* Android and the mobile PWA. The viewport itself never sits behind the action bar. */
+@font-face{font-family:Vazirmatn;src:url('./vazirmatn-arabic.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('./vazirmatn-latin.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden;background:#0b1421}
+/* Keep the entire scrolling viewport below system chrome, even after scrolling. */
+#app{margin-top:max(28px,env(safe-area-inset-top,0px));grid-row:1;width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px max(10px,env(safe-area-inset-right,0px)) 16px max(10px,env(safe-area-inset-left,0px));scroll-padding:12px}
+#mobileActions{grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:center;border-top:1px solid #2d4056;background:#101e2e;padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+#mobileActions:empty{display:none}
+#mobileActions button{min-height:48px;background:#1a344e;border:1px solid #38597b;color:#d6eaff;font:650 .88rem Vazirmatn,sans-serif;border-radius:12px;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+#mobileActions #diagnosticsBtn{background:#0f393d;border-color:#1d696b;color:#88f3e3}
+#mobileActions button:active{filter:brightness(1.3)}
+#appToastHost{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+#app header{display:block;border:0;padding:2px 2px 0;background:none;box-shadow:none;margin:0 0 10px}
+#app h1{display:flex;align-items:center;gap:8px;color:#f3f7fb;font-size:1.08rem;line-height:1.6;margin:0 0 6px;font-weight:750;white-space:normal}
+#app h1 svg{color:#4de1c7}#app h1 bdi{margin-inline-start:auto;font-size:.78rem;font-weight:450;color:#9caec2}
+#app .status-bar{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;overflow-wrap:anywhere}
+.status-bar>span:first-child,#lastUpdate,#headerAdvancedTools{grid-column:1/-1}
+.status-bar>span:first-child{color:#d4e2ee;font-size:.86rem}
+#lastUpdate{font:400 .74rem Vazirmatn,sans-serif;text-align:right;color:#adbed0;line-height:1.55}
+#countBadge,#analysisBadge{min-width:0;justify-content:center;padding:5px;border:0;font-size:.8rem;color:#b9d6ef;background:#16273a;border-radius:8px;white-space:normal;text-align:center}
+#app .status-bar button,#headerAdvancedTools>summary,#tradeSessionOpenSettingsBtn,#lookupButton{min-height:44px;white-space:normal;font:550 .82rem/1.55 Vazirmatn,sans-serif;padding:6px 8px}
+#app #backgroundMonitorBtn.active{background:#103c40;color:#91f1de;border-color:#367c77;opacity:1}
+#pauseBtn{color:#f8bcb9}#headerAdvancedTools{width:100%;margin:0}#headerAdvancedTools>summary{width:100%;color:#cfdfef;background:#142235}
+#headerAdvancedTools .header-tools-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#headerAdvancedTools #diagBar{grid-column:1/-1;min-width:0;white-space:normal}
+#costStatus{margin:10px 0;gap:6px 12px;border-radius:12px;padding:10px 12px;font-size:.81rem;line-height:1.8}
+#costStatus:not(.confirmed) #tradeSessionOpenSettingsBtn{color:#ffdfa2;border-color:#7a6034;background:#372d1d}
+#costStatus #tradeSessionOpenSettingsBtn{flex:1 1 160px}
+.quick-search{padding:10px 12px;min-width:0;margin:10px 0}
+#lookupForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:center}
+#lookupForm label{grid-column:1/-1;font-weight:650;font-size:.92rem}
+#lookupForm #lookupSymbol{width:100%;min-height:46px;font:450 1rem Vazirmatn,sans-serif;background:#0a1420;border:1px solid #36506a;color:white;border-radius:9px}
+#lookupButton{min-height:46px;padding-inline:15px;color:#042825;border:0;background:#57d9c3;font-weight:750}
+#lookupStatus:not(:empty){padding:8px 0;overflow-wrap:anywhere;font-size:.82rem}
+.quick-search>details{margin-top:6px!important;border-top:1px solid #2b4056;font-size:.82rem}
+.quick-search summary,.method-info>summary,.diagnostics-report summary{padding-block:11px;min-height:44px;cursor:pointer;color:#c6daee;font-size:.84rem;font-weight:550}
+.quick-search summary::marker,.method-info summary::marker,.diagnostics-report summary::marker{color:#5edbc8}
+.home-category-grid{gap:8px}.home-category-grid>.home-category,.quick-search{border-color:#283c52;background:#121f30;box-shadow:none;border-radius:12px}
+.home-category-grid>.home-category>summary{min-height:56px;grid-template-columns:minmax(0,1fr) auto 18px;column-gap:8px;padding:12px}
+.home-category-grid .home-category-icon{display:none}.home-category-grid .home-category-title{grid-column:1;grid-row:1;font-size:.91rem;font-weight:650}
+.home-category-grid .home-category-count{grid-column:2;grid-row:1;align-self:center;background:none;border:none;margin:0;padding:0;font-size:.72rem}
+.home-category-grid>.home-category>summary::after{grid-column:3;grid-row:1;color:#75d8cc}
+.home-category-grid .home-category-desc{grid-column:1/-1;grid-row:2;font-size:.8rem;padding-top:5px}
+.home-category-grid>details:not([open]) .home-category-desc{display:none}
+.method-info,.footer{font-size:.78rem;color:#acbed0;line-height:1.9}.method-info{padding-inline:6px}
+/* Keep the report header accessible even after scrolling to the blocker tables. */
+dialog.diagnostics-report{padding:0 12px calc(16px + env(safe-area-inset-bottom,0px));font-size:.86rem;line-height:1.85;background:#0e1928;scroll-padding-top:84px}
+.diagnostics-report .report-tools{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;margin:0 -12px 10px;padding:calc(8px + max(28px,env(safe-area-inset-top,0px))) 12px 8px;background:#132337;border-bottom:1px solid #30465f}
+.diagnostics-report .report-tools h3{font-size:1rem;margin:0 0 0 auto;color:#eff9ff}
+.diagnostics-report .report-tools button{min-height:44px;font:550 .8rem Vazirmatn,sans-serif;white-space:normal;padding:6px 10px}
+#diagExport{color:#81e7d7;border-color:#296b68;background:#13373d}
+.diagnostics-report h4{margin:14px 0 7px;font-size:.9rem;color:#dbedf9}
+#filterPeriods,.diagnostics-report>section.dr-note{border:1px solid #294057;border-radius:12px;padding:10px 12px;background:#142338;font-size:.82rem;line-height:1.9;color:#c7d7e7}
+#filterPeriods h4,.diagnostics-report>section.dr-note h4{margin-top:0;color:#78e3d2}
+.diagnostics-report bdi{display:inline-block;max-width:100%;font-variant-numeric:tabular-nums}
+#filterPeriods p{margin:6px 0 0;border-top:1px solid #30465f;padding-top:6px;font-size:inherit;color:inherit}
+.diagnostics-report .dr-note,.diagnostics-report p{font-size:.82rem;line-height:1.9;color:#b6c9dd;margin:8px 0}
+.diagnostics-report details{border-bottom:1px solid #2a3d54}
+.diagnostics-report table :is(th,td){font-size:.81rem;padding:8px 4px!important;line-height:1.6;color:#d8e6f2}
+.diagnostics-report table th{background:#1b3048;color:#abc6de}
+.diagnostics-report :is(#currentFilters,#pastFilters) :is(th,td):first-child{width:42%}
+.diagnostics-report #currentFilters td:nth-child(2){color:#82e6d3;font-weight:700}
+@media(max-width:760px){dialog.diagnostics-report{inset:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding-inline:max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}}
+@media(max-width:360px){.diagnostics-report #filterPeriods+h4{font-size:.82rem}.diagnostics-report .report-tools{gap:5px}.diagnostics-report .report-tools h3{font-size:.88rem}.diagnostics-report .report-tools button{padding-inline:7px}.home-category-grid>.home-category>summary{padding-inline:9px;column-gap:5px}}
+@media(max-height:460px){.diagnostics-report .report-tools{padding-top:calc(8px + env(safe-area-inset-top,0px))}#mobileActions{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#mobileActions button{min-height:44px}}

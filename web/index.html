@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://apiv2.nobitex.ir https://api.coingecko.com https://api.wallex.ir https://api.ompfinex.com wss://ws.nobitex.ir; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+<meta content="text/html; charset=utf-8" http-equiv="content-type"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="#0b0e14" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="نوسان‌گیری" name="apple-mobile-web-app-title"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="icon.svg" rel="icon" type="image/svg+xml"/>
+<title>سامانه هوشمند نوسان‌گیری رمزارز | نوبیتکس v7.9.40</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--line:var(--border);--panel:var(--surface);--text3:#8295ad;--bg:#0b0e14;--surface:#141a24;--surface2:#1a1f2b;--border:#2a3140;--text:#e0e6ed;--text2:#8899bb;--text3:#8295ad;--accent:#f7931a;--accent2:#f0b90b;--green:#2ecc71;--green2:#55dd99;--red:#e74c3c;--red2:#ff7d7d;--yellow:#f1c40f;--blue:#4a90e2;--purple:#9b59b6}
+body{font-family:'Vazirmatn','Noto Sans Arabic','Noto Naskh Arabic UI','Roboto','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);padding:12px;min-height:100vh}
+.container{max-width:1700px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px;padding:14px 18px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)}
+header h1{font-size:1.25rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.status-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:0.8rem;color:var(--text2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
+.dot.green{background:var(--green);box-shadow:0 0 8px #2ecc7180}
+.dot.yellow{background:var(--yellow);box-shadow:0 0 8px #f1c40f80}
+.dot.red{background:var(--red);box-shadow:0 0 8px #e74c3c80}
+.last-update{direction:ltr;font-family:monospace;font-size:0.8rem;color:#aabbdd}
+.refresh-btn{background:#1f2735;border:1px solid #39465b;color:var(--text);padding:5px 12px;border-radius:8px;cursor:pointer;font-size:0.75rem}
+.refresh-btn:hover{border-color:var(--accent)}
+.refresh-btn:disabled{opacity:.55;cursor:wait}
+.refresh-btn.active{background:var(--green);color:#0b0e14;border-color:var(--green)}
+.badge-count{background:var(--border);padding:2px 12px;border-radius:20px;font-size:0.72rem;color:#99aacd}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center;background:var(--surface);padding:10px 14px;border-radius:10px;border:1px solid var(--border)}
+.filters label{font-size:0.78rem;color:var(--text2);display:flex;align-items:center;gap:5px}
+.filters select,.filters input[type="text"],.filters input[type="number"]{background:#1a212e;border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:8px;font-size:0.78rem;outline:none}
+.filters select:focus,.filters input:focus{border-color:var(--accent)}
+.filters input[type="checkbox"]{accent-color:var(--accent)}
+.analysis-status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;padding:8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:0.75rem}
+.error-bar{display:none;margin:0 0 12px;padding:6px 14px;border-radius:8px;background:#2a1f1f;border:1px solid #e74c3c40;color:#ffa0a0;font-size:0.72rem;font-family:monospace;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.error-bar.show{display:block}
+.source-pill{display:inline-block;padding:2px 7px;border-radius:6px;font-size:0.62rem;background:#1f2735;color:#99aacd;border:1px solid var(--border)}
+.table-wrapper{background:var(--surface);border-radius:12px;border:1px solid var(--border);overflow-x:auto;padding:4px 0}
+table{width:100%;border-collapse:collapse;font-size:0.76rem;min-width:1650px}
+thead{background:#1f2735;position:sticky;top:0;z-index:5}
+th{padding:10px 7px;text-align:right;font-weight:600;color:#99aacd;border-bottom:2px solid var(--border);white-space:nowrap;font-size:0.7rem}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--accent)}
+th.sortable::after{content:' ⇅';opacity:0.25;font-size:.6rem}
+th.sortable.sort-asc::after{content:' ▲';opacity:1;color:var(--accent)}
+th.sortable.sort-desc::after{content:' ▼';opacity:1;color:var(--accent)}
+td{padding:7px 7px;border-bottom:1px solid #1f2735;vertical-align:middle;cursor:pointer;transition:background 0.15s}
+tr:hover td{background:#1a212e}
+tr.clickable{cursor:pointer}
+.rank{font-weight:700;color:var(--text3);width:28px;text-align:center}
+.coin-info{display:flex;align-items:center;gap:6px}
+.coin-info .symbol{font-weight:700;color:#f0f4ff}
+.coin-info .name{color:var(--text3);font-size:0.62rem}
+.price{font-family:monospace;font-weight:500;direction:ltr;text-align:right;font-size:0.72rem}
+.change{font-weight:600;font-family:monospace;direction:ltr;padding:1px 5px;border-radius:20px;display:inline-block;min-width:54px;text-align:center;font-size:0.68rem}
+.change.positive{color:var(--green);background:#2ecc7120}
+.change.negative{color:var(--red);background:#e74c3c20}
+.change.neutral{color:var(--yellow);background:#f1c40f20}
+.change.unknown{color:var(--text3);background:#44556630}
+.tf-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:5px;font-size:0.56rem;font-weight:700;border:1px solid var(--border);background:var(--surface);white-space:nowrap}
+.tf-badge.bull{color:var(--green2);border-color:#55dd9940;background:#2ecc7114}
+.tf-badge.strong-bull{color:var(--green);border-color:#2ecc7160;background:#2ecc711c}
+.tf-badge.bear{color:var(--red2);border-color:#e74c3c40;background:#e74c3c14}
+.tf-badge.strong-bear{color:#ff5f5f;border-color:#e74c3c60;background:#e74c3c1c}
+.tf-badge.neutral{color:var(--yellow);border-color:#f1c40f40;background:#f1c40f14}
+.tf-badge.pending{color:var(--text3);border-color:var(--border);background:var(--surface)}
+.mtf-score{font-weight:800;font-size:0.8rem;padding:2px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);display:inline-block;min-width:40px;text-align:center}
+.mtf-score.bull{color:var(--green2);border-color:#55dd9940;background:#2ecc7114}
+.mtf-score.bear{color:var(--red2);border-color:#e74c3c40;background:#e74c3c14}
+.mtf-score.neutral{color:var(--yellow);border-color:#f1c40f40;background:#f1c40f14}
+.ichi-score{font-weight:700;font-size:0.68rem;padding:2px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);display:inline-block;min-width:34px;text-align:center}
+.ichi-score.bull{color:#2979ff;border-color:#2979ff40;background:#2979ff14}
+.ichi-score.bear{color:#ff6d00;border-color:#ff6d0040;background:#ff6d0014}
+.ichi-score.neutral{color:var(--text3)}
+.quality-bar{display:inline-block;width:34px;height:5px;background:#202838;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:4px}
+.quality-bar>span{display:block;height:100%;background:var(--blue)}
+.tf-count-pill{display:inline-block;padding:1px 6px;border-radius:6px;font-size:0.6rem;font-weight:700;background:#202838;color:var(--text3);border:1px solid var(--border)}
+.tf-count-pill.full{color:var(--green);border-color:#2ecc7140;background:#2ecc7114}
+.tf-count-pill.partial{color:var(--yellow);border-color:#f1c40f40;background:#f1c40f14}
+.age-badge{font-size:0.6rem;color:var(--text3);font-family:monospace;direction:ltr;display:inline-block}
+.age-badge.fresh{color:var(--green)}
+.age-badge.stale{color:var(--yellow)}
+.age-badge.old{color:var(--red)}
+.signal{display:inline-block;padding:2px 9px;border-radius:20px;font-weight:700;font-size:0.66rem;white-space:nowrap}
+.signal.buy{background:#2ecc7120;color:var(--green);border:1px solid #2ecc7140}
+.signal.sell{background:#e74c3c20;color:var(--red);border:1px solid #e74c3c40}
+.signal.hold{background:#f1c40f20;color:var(--yellow);border:1px solid #f1c40f40}
+.signal.strong-buy{background:#2ecc7140;color:var(--green);border:2px solid var(--green)}
+.signal.blocked{background:#44556630;color:var(--text3);border:1px solid var(--border);font-style:italic}
+.loading{text-align:center;padding:50px 20px;color:var(--text3)}
+.loading .spinner{display:inline-block;width:36px;height:36px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{margin-top:14px;text-align:center;font-size:0.68rem;color:#445566;line-height:1.7}
+.highlight-row td{background:#2ecc7110;border-left:3px solid var(--green)}
+.risk-badge{font-size:0.6rem;font-family:monospace;font-weight:700}
+.risk-badge.ok{color:var(--green)}
+.risk-badge.warn{color:var(--yellow)}
+.risk-badge.bad{color:var(--red)}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--surface2);max-width:1000px;width:100%;padding:24px 26px;border-radius:16px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.8);position:relative;max-height:92vh;overflow-y:auto}
+.modal-close{position:absolute;top:10px;left:16px;font-size:1.5rem;background:none;border:none;color:var(--text2);cursor:pointer;transition:0.2s}
+.modal-close:hover{color:#fff;transform:rotate(90deg)}
+.modal-title{font-size:1.35rem;font-weight:700;margin-bottom:4px;color:#f0f4ff;display:flex;align-items:center;gap:10px}
+.modal-sub{color:#99aacd;font-size:0.82rem;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.modal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px;margin:14px 0}
+.modal-grid .item{background:var(--surface);padding:6px 10px;border-radius:8px}
+.modal-grid .item .label{font-size:0.55rem;color:var(--text3);text-transform:uppercase}
+.modal-grid .item .value{font-size:0.82rem;font-weight:600;color:var(--text);direction:ltr;text-align:right}
+.modal-analysis{background:var(--bg);padding:14px 16px;border-radius:10px;margin-top:10px;border-right:4px solid var(--accent)}
+.modal-analysis h4{color:var(--accent);font-size:0.85rem;margin-bottom:5px}
+.coin-detail-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}.coin-detail-section>h4{color:var(--accent2);font-size:.82rem;margin:4px 0 8px}
+.modal-analysis p{color:#c0cce0;font-size:0.82rem;line-height:1.7;white-space:pre-wrap}
+.tf-selectors{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tf-sel-btn{background:#1f2735;border:1px solid var(--border);color:var(--text2);padding:4px 12px;border-radius:6px;cursor:pointer;font-size:0.72rem;font-weight:600}
+.tf-sel-btn.active{background:var(--accent);color:#0b0e14;border-color:var(--accent)}
+.tf-sel-btn:hover:not(.active){border-color:var(--accent);color:var(--accent)}
+.tf-detail{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface);margin-top:8px}
+.tf-detail h5{margin-bottom:6px;color:#f0f4ff;font-size:0.78rem}
+.tf-detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mini-stat{background:#0f141d;padding:6px 8px;border-radius:7px;border:1px solid #202838}
+.mini-stat .k{font-size:0.53rem;color:var(--text3)}
+.mini-stat .v{font-size:0.72rem;color:var(--text);margin-top:2px}
+.risk-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px}
+.risk-card h5{color:var(--accent);font-size:0.82rem;margin-bottom:8px}
+.risk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.risk-item{background:var(--surface);padding:6px 8px;border-radius:6px}
+.risk-item .k{font-size:0.53rem;color:var(--text3)}
+.risk-item .v{font-size:0.76rem;color:var(--text);font-weight:600;margin-top:2px}
+.fib-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px}
+.fib-card h5{color:var(--purple);font-size:0.82rem;margin-bottom:8px}
+.fib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:0.72rem}
+.fib-item{background:var(--surface);padding:5px 8px;border-radius:6px;font-family:monospace;direction:ltr;text-align:right}
+.fib-item.nearest{border:1px solid var(--purple);background:#9b59b620}
+.fib-item .p{color:var(--text3);font-size:0.58rem}
+.fib-item .v{color:var(--text);font-weight:600}
+.modal-chart-wrap{background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-top:12px;overflow:hidden}
+.modal-chart-header{padding:7px 12px;font-size:0.7rem;color:#99aacd;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2735}
+.modal-chart-header .tf-label{background:#1f2735;padding:2px 8px;border-radius:6px;color:var(--accent);font-weight:700;font-size:0.66rem}
+.modal-chart{width:100%;height:340px}
+.chart-empty{height:160px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.8rem;padding:18px;text-align:center}
+.gate-info{background:#2a1f1f;border:1px solid #e74c3c40;border-radius:8px;padding:8px 12px;margin-top:8px;color:#ff8a8a;font-size:0.78rem}
+.gate-info.ok{background:#1a2f1f;border-color:#2ecc7140;color:#88dd99}
+.dr{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;direction:rtl}
+.dr h4{margin:14px 0 8px;font-size:.86rem;color:var(--accent2)}
+.dr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dr-title{font-size:.95rem;font-weight:700}
+.dr-score{font-size:1.9rem;font-weight:800;direction:ltr}
+.dr-score small{font-size:.8rem;color:var(--text3);font-weight:400}
+.dr-note{font-size:.7rem;color:var(--text3);line-height:1.9}
+.dr-wrap{overflow-x:auto}
+.dr table{width:100%;border-collapse:collapse;font-size:.76rem}
+.dr th,.dr td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right}
+.dr th{color:var(--text2);font-weight:600}
+.dr .ok{color:var(--green2)}.dr .bad{color:var(--red2)}.dr .na{color:var(--yellow)}
+.dr-final{border-radius:10px;padding:10px 12px;margin-top:6px;font-size:.84rem;line-height:2}
+.dr-final b{font-size:.95rem}
+.dr-final.good{background:#1a2f1f;border:1px solid #2ecc7155}
+.dr-final.wait{background:#2b2a17;border:1px solid #f1c40f55}
+.dr-final.no{background:#2a1f1f;border:1px solid #e74c3c55}
+.dr-final.hot{background:#2d1b24;border:1px solid #ff7d7d77}
+.dr-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.dr-levels div{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:.72rem}
+.dr-levels bdi{user-select:text;-webkit-user-select:text;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dr .level-copy{display:block;min-height:44px;margin:8px 0;padding:6px 12px;color:#ddf8ff;background:#173955;border:1px solid #5485a6;border-radius:9px;font:inherit;font-size:.78rem;cursor:pointer;touch-action:manipulation}
+.dr .level-copy:disabled{opacity:.52;cursor:not-allowed}
+.dr .level-copy:focus-visible{outline:2px solid #82ddff;outline-offset:2px}
+.dr-levels .level-copy{width:100%;margin-bottom:0}
+.dr-levels .level-entry{--tone:#ffbf60;--tint:#322619}
+.dr-levels .level-stop{--tone:#ff939b;--tint:#371e29}
+.dr-levels .level-target{--tone:#65e9ab;--tint:#10332d}
+.dr .dr-levels .trade-level{background:var(--tint);border-color:var(--tone);border-inline-start-width:4px;min-width:0;display:flex;flex-direction:column;gap:4px;color:var(--tone)}
+.dr .trade-level span,.dr .trade-level .level-copy{color:var(--tone);font-size:.78rem;font-weight:700}
+.dr .trade-level bdi{font-size:1rem;font-weight:800;text-align:right}
+.dr .trade-level .level-copy{margin-top:auto;background:#091321;border-color:var(--tone)}
+.dr .trade-level .level-copy:not(:disabled):hover{background:var(--tone);color:#091321}
+.modal-chart-header{flex-wrap:wrap;gap:6px}
+#chartNotice:not(:empty){padding:7px 12px;line-height:1.9;font-size:.78rem;background:#352918;color:#ffda99}
+.tf-sel-btn[data-failed]{border-style:dashed;border-color:#ffc270}
+.dr-levels span{display:block;color:var(--text3);font-size:.66rem;margin-bottom:2px}
+.dr ul{margin:6px 0;padding:0 18px;font-size:.76rem;line-height:2}
+
+@media (max-width:800px){.tf-detail-grid{grid-template-columns:1fr 1fr}.risk-grid{grid-template-columns:1fr 1fr}.modal-grid{grid-template-columns:1fr 1fr}.fib-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){header h1{font-size:0.95rem}.modal-box{padding:16px}table{font-size:0.66rem;min-width:1400px}td,th{padding:5px 4px}.modal-chart{height:240px}.modal-grid{grid-template-columns:1fr}}
+.fu{animation:fu .9s}.fd{animation:fd .9s}
+@keyframes fu{from{color:var(--green);background:#2ecc7130}to{background:transparent}}
+@keyframes fd{from{color:var(--red);background:#e74c3c30}to{background:transparent}}
+.diag{font-size:.68rem;color:var(--text3);direction:rtl}
+
+/* ===== نسخه موبایل (v5-mobile) ===== */
+html{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+#mobMore,#mobFilterBtn{display:none}
+@media (max-width:700px){
+  body{padding:8px;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  header{padding:10px 12px;margin-bottom:8px}
+  header h1{font-size:.9rem;width:100%;margin-bottom:6px}
+  .status-bar{gap:8px;width:100%}
+  .status-bar .refresh-btn,#mobMore,#mobFilterBtn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 12px}
+  #eventsBtn,#proxyBtn,#testSoundBtn,#diagBar,#analysisBadge{display:none}
+  header.more #eventsBtn,header.more #proxyBtn,header.more #testSoundBtn,header.more #diagBar,header.more #analysisBadge{display:inline-flex}
+  .v4-connection{display:none}
+  .filters{padding:8px 10px;gap:8px}
+  .filters>*:not(:nth-child(1)):not(:nth-child(3)):not(#mobFilterBtn){display:none}
+  .filters.open>*{display:flex}
+  .filters.open>span{display:inline}
+  .filters label{width:100%;justify-content:space-between}
+  .filters input[type=text],.filters input[type=number],.filters select{font-size:16px;min-height:38px;max-width:60%}
+  #mobFilterBtn{width:100%;background:#1f2735;border:1px solid #39465b;color:var(--text);border-radius:8px;font-size:.8rem}
+  .analysis-status{font-size:.72rem}
+  .table-wrapper{overflow:visible;border-radius:10px}
+  table{min-width:0!important;width:100%;font-size:.8rem}
+  th:nth-child(n),td:nth-child(n){display:none}
+  th:nth-child(2),th:nth-child(3),th:nth-child(4),th:nth-child(17),
+  td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(17){display:table-cell}
+  td[colspan]{display:table-cell!important}
+  th,td{padding:11px 6px!important;vertical-align:middle}
+  th{position:sticky;top:0;z-index:2;background:var(--surface2)}
+  tbody tr[data-id]{cursor:pointer}
+  tbody tr[data-id]:active{background:#ffffff0d}
+  .footer{font-size:.66rem;line-height:1.9}
+  /* جزئیات: صفحه کامل */
+  .modal-overlay{padding:0;align-items:stretch}
+  .modal-box{max-height:none;height:100dvh;border-radius:0;border:none;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+  .modal-close{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;width:44px;height:44px;border-radius:50%;background:#1f2735;border:1px solid #39465b;font-size:1.6rem;z-index:5;display:flex;align-items:center;justify-content:center}
+  .modal-title{padding-left:52px;font-size:1.05rem}
+  .modal-chart{height:260px}
+  .dr{padding:10px}
+  .dr table{font-size:.72rem}
+  .dr th,.dr td{padding:6px 5px}
+  .dr-score{font-size:1.5rem}
+  .dr-levels{grid-template-columns:1fr 1fr}
+}
+
+
+.error-bar{white-space:normal;overflow-wrap:anywhere;direction:rtl;text-align:right;line-height:1.9}.quote-old{opacity:.6;text-decoration:underline dotted #e8b767}.v4-connection{margin-bottom:12px;padding:12px 15px;border:1px solid #6b512b;background:#2d2418;border-radius:9px;color:#dec494;font-size:.78rem;line-height:1.9}.v4-dialog{width:650px;max-width:94vw;max-height:90vh;padding:22px;background:#141a24;color:#e0e6ed;border:1px solid #4b5870;border-radius:13px;overflow:auto}.v4-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}.v4-dialog p{font-size:.8rem;line-height:1.9;margin:12px 0;color:#aebdd0}.v4-dialog label{display:block;font-size:.78rem;margin:10px 0}.v4-dialog input[type=number],.v4-dialog input[type=url]{display:block;width:100%;margin-top:5px;padding:8px 10px;background:#0b0e14;border:1px solid #394860;border-radius:6px;color:#e0e6ed;direction:ltr}.v4-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.v4-dialog button{padding:8px 12px;background:#293647;color:#e0e6ed;border:1px solid #4d5c70;border-radius:6px;cursor:pointer}.v4-actions{display:flex;gap:12px}.v4-dialog article{border-bottom:1px solid #293647;padding:10px 0}.v4-dialog small{color:#8196b1}.v4-chart-options{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.75rem;margin-bottom:8px}.v4-note{font-size:.7rem;line-height:1.9;color:#8c9fbc;margin-bottom:10px}.v4-market-layers{padding:10px 16px;background:#101620}.v4-market-layers p{font-size:.7rem;line-height:1.9;color:#a1b3cc}.v4-market-layers svg{direction:ltr;display:block;width:100%;max-width:650px;margin:10px 0}.footer a{color:#90a8cc}button:focus-visible,tr[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f7931a;outline-offset:3px}.modal-box{max-width:1150px}.tf-badge{font-size:.62rem}.mini-stat .k{font-size:.62rem}.mini-stat .v{font-size:.8rem}.tf-detail h5{line-height:1.9}.v4-dialog input[type=checkbox]{accent-color:#f7931a}@media(max-width:600px){.v4-fields{grid-template-columns:1fr}.v4-connection{font-size:.7rem}.v4-dialog{padding:15px}.tf-badge{font-size:.56rem}}
+
+/* Professional terminal visual refinement; presentation-only overrides. */
+:root{--line:var(--border);--panel:var(--surface);--text3:#8295ad;--bg:#0b1220;--surface:#111c2e;--surface2:#18263b;--border:#263449;--text:#f1f5f9;--text2:#a7b5c8;--text3:#8292a8;--accent:#00b8a9;--accent2:#42d5c5;--green:#16c784;--green2:#54dca0;--red:#ea3943;--red2:#ff7c83;--yellow:#f5a623;--blue:#58a6ff;--purple:#b78ae8;color-scheme:dark}
+html{scrollbar-color:#34455d var(--bg);scroll-behavior:smooth}
+body{font-family:'Vazirmatn','Noto Sans Arabic','Noto Naskh Arabic UI','Roboto','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-variant-numeric:tabular-nums lining-nums}
+button,input,select{font:inherit}button{transition:background-color .16s,border-color .16s,color .16s,transform .12s}
+button:active{transform:translateY(1px)}
+header{background:linear-gradient(145deg,#17263a,#121e30);border-color:#304258;border-radius:10px;box-shadow:0 8px 24px #03091440}
+header h1{background:none;color:var(--text);-webkit-text-fill-color:currentColor;font-weight:700;letter-spacing:0}
+.status-bar{color:var(--text2)}
+.last-update,.price,.change,.age-badge,.risk-badge,.dr-score,.fib-item,.modal-grid .item .value{font-family:'Roboto Mono',ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums lining-nums}
+.refresh-btn,.tf-sel-btn,#mobFilterBtn{background:#1b2b40;border-color:#354961;color:var(--text)}
+.refresh-btn:hover,.tf-sel-btn:hover:not(.active),#mobFilterBtn:hover{border-color:var(--accent);color:var(--accent2)}
+.refresh-btn.active,.tf-sel-btn.active{background:var(--accent);border-color:var(--accent);color:#071a1a}
+.badge-count,.source-pill{background:#1b2b40;color:#b7c6d8;border-color:#354961}
+.filters,.analysis-status,.table-wrapper{background:var(--surface);border-color:var(--border);border-radius:10px}
+.filters select,.filters input[type=text],.filters input[type=number],.v4-dialog input[type=number],.v4-dialog input[type=url]{background:#0f1929;border-color:#35465c;color:var(--text)}
+.filters select:focus,.filters input:focus,.v4-dialog input:focus{border-color:var(--accent);box-shadow:0 0 0 2px #00b8a926}
+.filters input[type=checkbox],.v4-dialog input[type=checkbox]{accent-color:var(--accent)}
+table{font-variant-numeric:tabular-nums lining-nums}
+thead,th{background:#19283c}th{color:#b6c4d6;border-bottom:1px solid #35465b}th.sortable:hover,th.sortable.sort-asc::after,th.sortable.sort-desc::after{color:var(--accent2)}
+td{border-bottom-color:#223147}tr:hover td{background:#1a2a40}
+.coin-info .symbol{color:#f1f5f9}.coin-info .name{color:#8fa1b7}
+.tf-badge,.mtf-score,.ichi-score,.tf-detail,.dr,.modal-grid .item,.risk-item,.mini-stat,.fib-item,.dr-levels div{border-color:#2c3e55}
+.quality-bar{background:#26384d}.quality-bar>span{background:var(--accent)}
+.loading{color:var(--text2)}.loading .spinner{border-color:#30435b;border-top-color:var(--accent)}
+.footer{color:#73849b}.footer a{color:#55cfc2}
+.modal-overlay{background:#050a12d9;backdrop-filter:blur(8px)}.modal-box{background:var(--surface);border-color:#34465d;box-shadow:0 24px 70px #020711a8;border-radius:12px}
+.modal-title,.tf-detail h5{color:var(--text)}.modal-sub,.modal-chart-header{color:#aab9cc}.modal-analysis,.risk-card,.fib-card,.modal-chart-wrap{background:#0e1827;border-color:#2a3c53}
+.modal-analysis{border-right-color:var(--accent)}.modal-analysis h4,.risk-card h5{color:var(--accent2)}.modal-analysis p{color:#c0ccdc}
+.tf-selectors .tf-sel-btn{border-radius:6px}.tf-detail,.dr{background:#111d2e}
+.v4-connection{background:#302717;border-color:#715b2d;color:#e8ce94;border-radius:8px}
+.v4-dialog{background:var(--surface);color:var(--text);border-color:#354961;border-radius:10px}.v4-dialog button{background:#1b2b40;color:var(--text);border-color:#354961}.v4-dialog button:hover{border-color:var(--accent);color:var(--accent2)}
+.error-bar{background:#301d27;border-color:#68303c;color:#ff9aa0}.gate-info{background:#301d27;border-color:#68303c;color:#ff9aa0}.gate-info.ok{background:#122c29;border-color:#1d7657;color:#7ce0b0}
+button:focus-visible,tr[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){
+ body{padding-left:10px;padding-right:10px}
+ header{background:#142238;border-color:#2c4058}
+ .filters,.analysis-status{border-radius:8px}
+ .table-wrapper{overflow:visible;background:transparent;border:0;padding:0}
+ table{display:block!important;width:100%;min-width:0!important;border-collapse:separate;border-spacing:0}
+ table thead{display:none}
+ table tbody{display:grid;gap:8px}
+ table tbody tr[data-id]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'coin price' 'change signal';align-items:center;gap:3px 10px;padding:10px 12px;background:#111c2e;border:1px solid #293b52;border-radius:9px;box-shadow:0 2px 8px #03091435}
+ table tbody tr[data-id]:active{background:#17283e}
+ table tbody tr[data-id] td{display:block!important;padding:0!important;border:0;min-width:0;background:transparent!important}
+ table tbody tr[data-id] td:nth-child(2){grid-area:coin}
+ table tbody tr[data-id] td:nth-child(3){grid-area:price;text-align:left;font-size:.84rem;font-weight:600;white-space:nowrap}
+ table tbody tr[data-id] td:nth-child(4){grid-area:change;justify-self:start}
+ table tbody tr[data-id] td:nth-child(17){grid-area:signal;justify-self:end}
+ table tbody tr[data-id] td:nth-child(2) .coin-info{gap:8px}
+ table tbody tr[data-id] td:nth-child(2) .symbol{font-size:.9rem}
+ table tbody tr[data-id] td:nth-child(2) .name{font-size:.68rem}
+ table tbody tr[data-id] td:nth-child(3)::before{content:'قیمت';display:block;color:var(--text3);font:500 .62rem 'Vazirmatn',sans-serif;text-align:right}
+ table tbody tr[data-id] td:nth-child(4)::before{content:'۲۴ ساعت';display:inline-block;margin-left:5px;color:var(--text3);font:400 .62rem 'Vazirmatn',sans-serif}
+ table tbody tr[data-id] td:nth-child(17){margin-top:2px}
+ table tbody tr[data-id] td[colspan]{display:table-cell!important}
+ .change{min-width:54px}.signal{font-size:.65rem}
+ .modal-box{background:var(--bg)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ===== Separate six-factor long-entry review panel ===== */
+.six-review{margin:10px 0 16px;padding:14px;border:1px solid #38627b;border-right:4px solid #00b8a9;border-radius:12px;background:linear-gradient(145deg,#10283a,#102033 58%,#171e35);box-shadow:0 8px 22px #03091455;direction:rtl}
+.six-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.six-review-title{font-size:.98rem;font-weight:800;color:#b9f5ed}
+.six-review-sub{font-size:.7rem;color:#9eb6ca;margin-top:4px;line-height:1.8}
+.six-review-counts{display:flex;gap:6px;flex-wrap:wrap;font-size:.68rem;font-weight:700}
+.six-review-counts span{padding:4px 8px;border-radius:7px;background:#0c1827;border:1px solid #33475d}
+.six-review-counts .good{color:#62dfad;border-color:#257a60}.six-review-counts .wait{color:#ffd27a;border-color:#8a682e}.six-review-counts .bad{color:#ff969d;border-color:#8b424d}.six-review-counts .na{color:#b7c4d4}
+.six-review-wrap{overflow-x:auto;border:1px solid #344d66;border-radius:9px;background:#0d1928}
+.six-review-table{width:100%;min-width:900px;border-collapse:collapse;font-size:.74rem}
+.six-review-table thead{background:#1a354b}
+.six-review-table th{padding:10px 9px;text-align:right;color:#bcd2e4;border-bottom:1px solid #3a536b;white-space:nowrap}
+.six-review-table td{padding:10px 9px;border-bottom:1px solid #24384d;vertical-align:top;line-height:1.9;color:#dbe5ef;white-space:normal}
+.six-review-table tr:last-child td{border-bottom:0}
+.six-review-table .review-factor{font-weight:800;color:#c1e9e4;min-width:145px}
+.six-review-table .review-current{font-family:'Vazirmatn','JetBrains Mono',sans-serif;direction:rtl;overflow-wrap:anywhere}
+.six-review-table .review-ideal{color:#b9d9c8;min-width:175px}
+.six-review-table .review-advice{min-width:240px}
+.review-state{display:inline-block;margin-top:5px;padding:1px 7px;border-radius:5px;font-size:.63rem;font-weight:800;border:1px solid #506176}
+.review-state.good{background:#123a30;color:#6fe0b4;border-color:#287b60}
+.review-state.wait{background:#40331a;color:#ffdc8b;border-color:#8a6b32}
+.review-state.bad{background:#401f2a;color:#ff9ca4;border-color:#89414d}
+.review-state.na{background:#283345;color:#c0cada;border-color:#485a70}
+.six-review-table tr.good td:first-child{border-right:3px solid #27b985}
+.six-review-table tr.wait td:first-child{border-right:3px solid #d5a642}
+.six-review-table tr.bad td:first-child{border-right:3px solid #df5e68}
+.six-review-table tr.na td:first-child{border-right:3px solid #718096}
+.six-review-footer{margin-top:10px;padding:9px 11px;border-radius:8px;background:#0c1827;color:#d7e5ed;font-size:.75rem;line-height:1.9;border:1px solid #2d4258}
+.six-review-footer b{color:#b9f5ed}.six-review-footer span{color:#94a9be}
+@media(max-width:700px){.six-review{padding:10px;margin:8px 0 13px}.six-review-title{font-size:.88rem}.six-review-table{font-size:.7rem}.six-review-table th,.six-review-table td{padding:8px 7px}}
+
+
+/* ===== v6.2 Android / mobile usability ===== */
+.v4-dialog{width:min(980px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.v4-dialog button,.refresh-btn,#tradeJournalBtn{min-height:44px;touch-action:manipulation}
+
+.journal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.journal-actions button{flex:1 1 145px}
+@media(max-width:700px){
+  .v4-dialog{position:fixed;inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+  #tradeJournalDialog h3{font-size:1.05rem;padding-left:4px}
+  #tradeJournalDialog>div{max-height:none!important;overflow:visible!important}
+  #tradeJournalDialog table{display:block!important;min-width:0!important;width:100%;border:0}
+  #tradeJournalDialog table thead{display:none}
+  #tradeJournalDialog table tbody{display:grid;gap:10px}
+  #tradeJournalDialog table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;padding:12px;background:#0e1929;border:1px solid #30445d;border-radius:10px}
+  #tradeJournalDialog table tbody td{display:flex!important;flex-direction:column;gap:2px;padding:4px!important;border:0!important;min-width:0;overflow-wrap:anywhere;font-size:.78rem}
+  #tradeJournalDialog table tbody td:nth-child(1){display:none!important}
+  #tradeJournalDialog table tbody td:nth-child(2){grid-column:1/-1;font-size:.95rem;font-weight:700;color:#70ddd0}
+  #tradeJournalDialog table tbody td:nth-child(2)::before{content:'ارز'}
+  #tradeJournalDialog table tbody td:nth-child(3)::before{content:'Snapshot'}
+  #tradeJournalDialog table tbody td:nth-child(4)::before{content:'زمان خرید'}
+  #tradeJournalDialog table tbody td:nth-child(5)::before{content:'قیمت واقعی خرید'}
+  #tradeJournalDialog table tbody td:nth-child(6)::before{content:'هدف فروش OCO'}
+  #tradeJournalDialog table tbody td:nth-child(7)::before{content:'فعال‌سازی حد ضرر'}
+  #tradeJournalDialog table tbody td:nth-child(8)::before{content:'قیمت سفارش حد ضرر'}
+  #tradeJournalDialog table tbody td:nth-child(9)::before{content:'وضعیت'}
+  #tradeJournalDialog table tbody td:nth-child(10)::before{content:'سود/زیان (USDT)'}
+  #tradeJournalDialog table tbody td:nth-child(11){grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:7px}
+  #tradeJournalDialog table tbody td:nth-child(11) button{width:100%;min-height:44px;margin:0!important;white-space:normal}
+  #tradeJournalDialog table tbody td::before{display:block;color:#91a5bf;font-size:.68rem;font-weight:500}
+  #tradeJournalDialog table tbody td[colspan]{grid-column:1/-1;display:block!important}
+  .journal-actions{position:sticky;bottom:0;background:var(--surface);padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
+  .journal-actions button{flex:1 1 calc(50% - 8px);font-size:.78rem}
+  .v4-dialog p{font-size:.78rem}
+  .v4-dialog input[type=number],.v4-dialog input[type=url]{font-size:16px;min-height:44px}
+
+}
+@media(orientation:landscape) and (max-height:520px){.v4-dialog{padding-top:8px;padding-bottom:8px}#tradeJournalDialog>div{max-height:52dvh!important}}
+
+</style>
+<style id="nbxApiStyles">
+#nbxApiPanel{margin:10px 0;padding:13px;border:1px solid #2d8b7960;border-radius:13px;background:linear-gradient(135deg,#10221f,#121a25);color:var(--text)}
+.nbxApiHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nbxApiTitle{font-weight:800;font-size:.92rem}.nbxApiSub{font-size:.73rem;color:var(--text2);line-height:1.8;margin-top:5px}
+.nbxApiActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.nbxApiBadge{display:inline-flex;align-items:center;gap:5px;border:1px solid #64748b55;border-radius:999px;padding:4px 9px;font-size:.7rem;color:var(--text2)}
+.nbxApiBadge.ok{color:#6ee7a1;border-color:#2ecc7160;background:#2ecc7112}.nbxApiBadge.warn{color:#f6ce69;border-color:#f1c40f50;background:#f1c40f12}
+.nbxApiBtn{border:1px solid #3b8e7a;background:#174d42;color:#e9fff7;border-radius:8px;padding:8px 12px;font:inherit;font-size:.78rem;cursor:pointer}
+.nbxApiBtn.secondary{background:#202b39;border-color:#3b4658;color:var(--text)}.nbxApiBtn.danger{background:#491f28;border-color:#8c3c4a;color:#ffdce1}
+#nbxWalletSummary{margin-top:10px;border-top:1px solid #ffffff18;padding-top:9px;display:none}
+#nbxWalletSummary.visible{display:block}.nbxWalletRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:.74rem}.nbxWalletRow span:last-child{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}.nbxWalletRow.head{color:var(--text2);font-size:.68rem}
+#nbxApiModal{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:16px;background:#05080edb;backdrop-filter:blur(7px)}
+#nbxApiModal.open{display:flex}.nbxApiDialog{width:min(560px,100%);max-height:min(90dvh,790px);overflow:auto;background:#111925;border:1px solid #334155;border-radius:16px;padding:17px;box-shadow:0 24px 70px #0009;color:#e5edf7;direction:rtl}
+.nbxApiDialog h2{font-size:1rem;margin:0 0 7px}.nbxApiDialog p{font-size:.76rem;color:#aab8cc;line-height:1.9;margin:7px 0}
+.nbxApiField{display:block;margin-top:12px}.nbxApiField span{display:block;font-size:.76rem;margin-bottom:6px;color:#d5dfed}
+.nbxApiField input{width:100%;border:1px solid #3b485b;border-radius:9px;background:#0a111c;color:#f3f7fc;padding:11px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.76rem;outline:none}
+.nbxApiField input:focus{border-color:#39b99d;box-shadow:0 0 0 2px #39b99d22}
+.nbxApiNotice{border:1px solid #d2a33c44;background:#b8861614;border-radius:9px;padding:9px 11px;color:#f7d68b;font-size:.72rem;line-height:1.9;margin:12px 0}
+#nbxApiMessage{min-height:25px;font-size:.74rem;line-height:1.8;margin-top:10px;color:#9fb0c7;white-space:pre-wrap;overflow-wrap:anywhere}
+#nbxApiMessage.ok{color:#75e0a0}#nbxApiMessage.err{color:#ff9b9b}
+.nbxApiModalActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.nbxApiClose{float:left;background:transparent;color:#aab8cc;border:0;font-size:1.35rem;cursor:pointer}
+@media(max-width:520px){.nbxWalletRow{grid-template-columns:.75fr 1.2fr 1.2fr;font-size:.67rem}.nbxApiDialog{padding:13px}.nbxApiActions .nbxApiBtn{flex:1}}
+</style>
+<style id="v750-opportunity-mobile">
+.opportunity-panel{margin:14px 0;padding:14px;border:1px solid #287d70;border-right:4px solid #00b8a9;border-radius:12px;background:linear-gradient(145deg,#10283a,#101d2f 65%,#141c31);direction:rtl}
+.opportunity-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.opportunity-head b{font-size:.98rem;color:#b9f5ed}.opportunity-head p{font-size:.72rem;line-height:1.9;color:#a9bdcf;margin-top:5px;max-width:850px}
+.opportunity-counts{display:flex;flex-wrap:wrap;gap:6px}.opportunity-counts span{padding:5px 8px;border:1px solid #36536b;border-radius:8px;background:#0d1a2a;color:#d5e4f1;font-size:.68rem;font-weight:700}
+.opportunity-subtitle{font-size:.82rem;font-weight:800;color:#6fe0b4;margin:12px 0 8px}
+.opportunity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.opportunity-grid.compact{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:10px}
+.opportunity-empty{padding:14px;border:1px dashed #3b536b;border-radius:9px;background:#0c1928;color:#a9b9ca;font-size:.76rem;line-height:1.9}
+.op-card{min-width:0;padding:12px;border:1px solid #34516b;border-radius:10px;background:#0d1928;box-shadow:0 4px 16px #02081145}
+.op-card.ready{border-color:#1c8b67;background:linear-gradient(145deg,#102b29,#0d1928 70%)}.op-card.wait{border-color:#75602f}.op-card.blocked{border-color:#a34451;background:linear-gradient(145deg,#321c28,#0d1928 75%)}.op-card.blocked .op-tag{color:#ffabb0;background:#47232c;border-color:#88434d}.op-wait-grid{margin-top:9px}
+.op-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.op-card-top b{font-size:.98rem;color:#f1f5f9}.op-card-top small{display:block;color:#9eb2c7;font-size:.66rem;margin-top:3px}
+.op-tag{border-radius:999px;padding:4px 8px;font-size:.65rem;font-weight:800;white-space:nowrap}.op-tag.ready{color:#68e0ad;background:#153d31;border:1px solid #267e5e}.op-tag.wait{color:#ffdc8b;background:#3b3019;border:1px solid #80652f}
+.op-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.op-price-grid>div{min-width:0;padding:8px;border:1px solid #293e55;border-radius:8px;background:#101f30}.op-price-grid span{display:block;font-size:.64rem;color:#9db0c4;margin-bottom:4px}.op-price-grid strong{display:block;font-size:.78rem;overflow-wrap:anywhere;color:#e6eef7;font-family:'JetBrains Mono','Roboto',monospace;text-align:right}.op-price-grid strong small{font-size:.62rem;color:#9eb2c7}.op-price-grid .positive{color:#62dfa8}.op-price-grid .negative{color:#ff969d}
+.op-invalidation,.op-confirmation{margin-top:9px;padding:8px 10px;border-radius:8px;font-size:.7rem;line-height:1.9;background:#142538;color:#cad8e7}.op-invalidation{border-right:3px solid #dc6470}.op-confirmation{border-right:3px solid #20a77a}.op-reasons{font-size:.7rem;color:#d7dfeb;line-height:1.9}.op-reasons ul{margin:0;padding:0 17px}.op-reasons li{margin:2px 0}.op-trigger-hint{font-size:.7rem;color:#f5cd78;margin-top:8px}.op-card-actions{display:flex;gap:8px;margin-top:10px}.op-card-actions button{min-height:42px;width:100%;white-space:normal}
+.opportunity-wait-wrap{margin-top:12px;border:1px solid #344a62;border-radius:9px;padding:10px;background:#0d1928}.opportunity-wait-wrap summary{cursor:pointer;color:#d5e4f1;font-size:.76rem;font-weight:700}.opportunity-wait-wrap summary span{color:#a6bbcf;margin-right:6px;font-weight:500}
+.blocker-details{margin-top:8px}.blocker-details[open]{padding-bottom:8px}.blocker-details .op-reasons{padding:8px 4px 0}.blocker-details .op-reasons ul{margin:0;padding:0 18px}.monitor-candidate-card{border-right:3px solid #b08b45}.monitor-candidate-card .opportunity-wait-wrap{background:#101c2b}.monitor-candidate-card .op-price-grid strong{font-size:.68rem;line-height:1.8}
+.opportunity-foot{font-size:.67rem;color:#92a7bd;line-height:1.9;margin-top:10px}
+@media(max-width:700px){
+  .opportunity-panel{padding:10px;margin:10px 0}.opportunity-head{display:block}.opportunity-head b{font-size:.86rem}.opportunity-head p{font-size:.68rem}.opportunity-counts{margin-top:9px}.opportunity-grid,.opportunity-grid.compact{grid-template-columns:1fr}.op-card{padding:10px}.op-price-grid{gap:6px}.op-price-grid>div{padding:7px}.op-price-grid strong{font-size:.72rem}
+  #watchlistPanel .watchlist-manual-add{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:7px!important}
+  #watchlistPanel .watchlist-manual-add button{min-height:44px;white-space:normal}
+  #watchlistPanel .watchlist-manual-add input{box-sizing:border-box;min-height:42px;background:#0d1724;color:#eef4fb;border:1px solid #40536b;border-radius:8px;padding:8px}
+  @media(max-width:560px){#watchlistPanel .watchlist-manual-add{grid-template-columns:1fr!important}#watchlistPanel .watchlist-manual-add button{width:100%}}
+  #watchlistPanel{padding:10px!important}
+  #watchlistPanel .table-wrapper{overflow:visible!important}#watchlistPanel table{display:block!important;width:100%!important;min-width:0!important}#watchlistPanel table thead{display:none!important}#watchlistPanel table tbody{display:grid!important;gap:8px}#watchlistPanel table tbody tr{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:11px;background:#101f30;border:1px solid #30465e;border-radius:9px}#watchlistPanel table tbody td{display:flex!important;flex-direction:column;gap:3px;padding:3px!important;border:0!important;min-width:0;overflow-wrap:anywhere;font-size:.72rem}#watchlistPanel table tbody td::before{content:attr(data-label);color:#91a6bd;font-size:.63rem}#watchlistPanel table tbody td:first-child{grid-column:1/-1;font-size:.9rem;color:#b9f5ed}#watchlistPanel table tbody td:last-child{grid-column:1/-1;display:flex!important;flex-direction:row;flex-wrap:wrap}#watchlistPanel table tbody td button{min-height:42px;flex:1}
+  /* Only the market-universe table uses the compact coin-card layout. */
+  #tableContainer>table{display:block!important;width:100%!important;min-width:0!important}#tableContainer>table thead{display:none!important}#tableContainer>table tbody{display:grid!important;gap:8px}#tableContainer>table tbody tr[data-id]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'coin price' 'change signal' 'entry stop' 'target rr' 'ceiling spread' 'snapshot updated';gap:7px 10px;padding:12px;background:#111f31;border:1px solid #2d435b;border-radius:10px}#tableContainer>table tbody tr[data-id] td{display:block!important;padding:2px 0!important;border:0!important;min-width:0;background:transparent!important;overflow-wrap:anywhere;font-size:.72rem}#tableContainer>table tbody tr[data-id] td:nth-child(1),#tableContainer>table tbody tr[data-id] td:nth-child(n+5):nth-child(-n+11){display:none!important}#tableContainer>table tbody tr[data-id] td:nth-child(2){grid-area:coin}#tableContainer>table tbody tr[data-id] td:nth-child(3){grid-area:price;text-align:left;font-size:.84rem;white-space:nowrap}#tableContainer>table tbody tr[data-id] td:nth-child(4){grid-area:change}#tableContainer>table tbody tr[data-id] td:nth-child(12){grid-area:entry}#tableContainer>table tbody tr[data-id] td:nth-child(13){grid-area:stop}#tableContainer>table tbody tr[data-id] td:nth-child(14){grid-area:target}#tableContainer>table tbody tr[data-id] td:nth-child(15){grid-area:ceiling}#tableContainer>table tbody tr[data-id] td:nth-child(16){grid-area:spread}#tableContainer>table tbody tr[data-id] td:nth-child(17){grid-area:rr}#tableContainer>table tbody tr[data-id] td:nth-child(18){grid-area:updated}#tableContainer>table tbody tr[data-id] td:nth-child(19){grid-area:snapshot}#tableContainer>table tbody tr[data-id] td:nth-child(20){grid-area:signal;display:flex!important;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}#tableContainer>table tbody tr[data-id] td:nth-child(3)::before{content:'قیمت';display:block;font-size:.64rem;color:#9aafc5;text-align:right}#tableContainer>table tbody tr[data-id] td:nth-child(4)::before{content:'تغییر ۲۴ ساعت';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(12)::before{content:'ورود Ask';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(13)::before{content:'حد ضرر';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(14)::before{content:'هدف سود';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(15)::before{content:'مقاومت';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(16)::before{content:'اسپرد';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(17)::before{content:'R/R خالص';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(18)::before{content:'زمان تحلیل';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(19)::before{content:'Snapshot';display:block;font-size:.64rem;color:#9aafc5}#tableContainer>table tbody tr[data-id] td:nth-child(2) .symbol{font-size:.94rem}#tableContainer>table tbody tr[data-id] td:nth-child(20) .signal{white-space:normal;text-align:center;display:inline-block;max-width:150px;line-height:1.65}#tableContainer>table tbody tr[data-id] .row-watch-add{min-height:34px;padding:4px 8px;font-size:.68rem}#tableContainer>table tbody tr td[colspan]{display:block!important}
+  /* Report tables become labelled cards, avoiding the old global 17-column hide rule. */
+  .dr-wrap{overflow:visible!important}.dr-wrap table,.six-review-wrap table{display:block!important;width:100%!important;min-width:0!important}.dr-wrap thead,.six-review-wrap thead{display:none!important}.dr-wrap tbody,.six-review-wrap tbody{display:grid!important;gap:8px}.dr-wrap tbody tr,.six-review-wrap tbody tr{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;padding:10px;background:#0d1928;border:1px solid #2b4058;border-radius:8px}.dr-wrap tbody td,.six-review-wrap tbody td{display:block!important;min-width:0;padding:5px!important;border:0!important;overflow-wrap:anywhere;font-size:.69rem;line-height:1.8}.dr-wrap tbody td::before,.six-review-wrap tbody td::before{content:attr(data-label);display:block;color:#8ea4bc;font-size:.62rem;font-weight:700;margin-bottom:2px}.six-review-table .review-factor{grid-column:1/-1;color:#b9f5ed}.dr-wrap tbody td:last-child{grid-column:1/-1}.six-review-table .review-advice{grid-column:1/-1}.dr-levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}.modal-grid .item{min-width:0;overflow-wrap:anywhere}.modal-grid .item[style*="grid-column"]{grid-column:1/-1!important}.risk-grid,.tf-detail-grid,.fib-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.modal-chart{height:270px!important}.v4-chart-options{gap:8px}.v4-chart-options label,.v4-chart-options button{min-height:42px;display:inline-flex;align-items:center}.tf-selectors .tf-sel-btn{min-height:42px;flex:1 1 54px}.status-bar .refresh-btn,#mobMore,#mobFilterBtn,.filters button{min-height:44px!important}.v4-dialog input,.v4-dialog select,.v4-dialog textarea,.filters input,.filters select{font-size:16px!important;min-height:44px}
+}
+@media(max-width:380px){.op-price-grid{grid-template-columns:1fr}.dr-levels{grid-template-columns:1fr}.opportunity-counts span{font-size:.62rem}}
+</style>
+<style id="v752-scan-status">
+.scan-progress-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid #36536b;border-radius:8px;background:#0d1a2a;color:#d5e4f1;font-size:.68rem;white-space:normal}
+.scan-progress-chip.error{border-color:#89505a;color:#ffc4c4}
+.scan-progress-chip.ok{border-color:#287d70;color:#b9f5ed}
+</style>
+<style id="v752-android-a37">
+/* Capacitor / Samsung Android touch and narrow-screen refinements. Logic is shared with web. */
+html,body{width:100%;max-width:100%;overscroll-behavior-x:none}
+@media(max-width:700px){
+  body{overflow-x:hidden;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .container{width:100%;max-width:100%;min-width:0}
+  header,.filters,#watchlistPanel,.opportunity-panel,.analysis-status,.error-bar{min-width:0;max-width:100%}
+  header{gap:8px}
+  .status-bar{min-width:0;gap:6px;flex-wrap:wrap}
+  .analysis-status{display:flex;flex-wrap:wrap;gap:5px 10px;line-height:1.8}
+  .opportunity-panel{overflow:hidden}
+  .op-card,.opportunity-empty{min-width:0;overflow-wrap:anywhere}
+  .op-card-top{flex-wrap:wrap}
+  .op-price-grid>div{min-width:0}
+  .op-price-grid strong{font-size:.72rem;line-height:1.55;word-break:break-word}
+  .op-card-actions{flex-wrap:wrap}
+  .op-card-actions button,.watchlist-panel button{min-height:46px}
+  #watchlistPanel>div:first-child{gap:10px}
+  #watchlistPanel>div:first-child>div:last-child{width:100%;display:grid!important;grid-template-columns:1fr 1fr;gap:7px!important}
+  #watchlistPanel>div:first-child>div:last-child button{min-height:44px;white-space:normal;line-height:1.5}
+  .table-wrapper{max-width:100%}
+  .modal-overlay{width:100vw;max-width:100vw}
+  .modal-box{width:100%;max-width:100vw;min-width:0;overflow-x:hidden}
+  .modal-chart-wrap,.modal-chart{max-width:100%;min-width:0}
+  .modal-chart canvas,.modal-chart svg{max-width:100%}
+  .v4-dialog{max-width:calc(100vw - 16px);max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+  button,.refresh-btn,.tf-selectors .tf-sel-btn{touch-action:manipulation}
+  input,select,textarea{max-width:100%;font-size:16px!important}
+}
+@media(max-width:420px){
+  body{padding-left:7px;padding-right:7px}
+  .opportunity-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opportunity-counts span{min-width:0;text-align:center;white-space:normal}
+  .op-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .op-card{padding:9px}
+  #watchlistPanel>div:first-child>div:last-child{grid-template-columns:1fr}
+  .risk-grid,.tf-detail-grid,.fib-grid{grid-template-columns:1fr!important}
+  .modal-grid{grid-template-columns:1fr 1fr!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .modal-box{height:100dvh;max-height:100dvh}
+  .modal-chart{height:190px!important}
+}
+</style>
+<style>
+.monitor-pulse{margin:10px 0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(113,128,150,.07);font-size:12px;line-height:1.9;color:var(--text2)}
+.monitor-pulse b{color:var(--text)}.monitor-pulse-changes{margin-top:4px;color:var(--yellow)}
+</style>
+<style id="v757-monitor-collapse">
+.monitor-collapse{margin:0;padding:0;border:0;border-radius:0;background:transparent;direction:rtl}
+.monitor-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;list-style-position:inside;color:#d5e4f1}
+.monitor-collapse>summary::marker{color:#a6bbcf}
+.monitor-summary-text{flex:1 1 240px;min-width:0}
+.monitor-summary-text b{color:#b9f5ed;font-size:.92rem}
+.monitor-summary-text small{display:block;margin-top:4px;color:#a9bdcf;font-size:.69rem;font-weight:400;line-height:1.8}
+.monitor-collapse .opportunity-counts{margin:0;flex:0 1 auto}
+.monitor-collapse .opportunity-counts span{margin:0;color:#d5e4f1}
+.monitor-collapse[open]>summary{padding-bottom:10px;border-bottom:1px solid #344a62}
+.monitor-collapse-body{padding-top:10px}
+.monitor-summary-description{margin:0 0 9px;color:#a9bdcf;font-size:.70rem;line-height:1.8}
+@media(max-width:560px){.monitor-collapse>summary{align-items:flex-start}.monitor-collapse .opportunity-counts{width:100%;gap:5px}.monitor-collapse .opportunity-counts span{font-size:.62rem;padding:4px 6px}}
+</style>
+<style id="v759-ui-hardening">
+:root{--line:var(--border);--panel:var(--surface);--text3:#8295ad;--line:var(--border);--panel:var(--surface);--text3:#8295ad}
+small,.muted,.text-muted{font-size:max(.69rem,inherit)}
+.row-watch-add{display:inline-flex;margin:4px 0 0 5px;min-height:32px;padding:5px 9px;font-size:.68rem}
+.watchlist-manual-add input{min-width:220px;flex:1 1 240px;background:#0f1c2b;color:#eef4fb;border:1px solid #486079;border-radius:8px;padding:9px 11px;min-height:40px}
+.backtest-panel{margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+#historicalBacktestResults:not(:empty),#indicatorParityResults:not(:empty){padding:10px;margin-top:10px;background:var(--surface);border:1px solid var(--accent);border-radius:10px;overflow-wrap:anywhere;line-height:1.9;scroll-margin:20px}
+.backtest-panel h3{margin:0 0 8px;font-size:.95rem}.backtest-panel .v4-actions{display:flex;gap:8px;flex-wrap:wrap}
+.backtest-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}.backtest-metrics span{padding:8px;border:1px solid var(--border);border-radius:8px;background:#101a27;font-size:.75rem}.backtest-metrics b{display:block;font-size:.94rem;margin-top:3px}
+.backtest-result{margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:10px}.backtest-result p,.backtest-note{font-size:.73rem;line-height:1.8;color:var(--text2)}
+.app-prompt-form{display:grid;gap:12px}.app-prompt-input{min-height:42px;background:#0f1c2b;color:#fff;border:1px solid #52677d;border-radius:8px;padding:9px}
+.app-dialog-message{line-height:1.9;color:var(--text);white-space:pre-wrap}.v4-dialog .v4-actions button{min-height:40px}
+</style>
+
+<style id="v759-accessibility-tuning">
+/* Readability overrides: preserve existing palette while lifting very small labels. */
+.modal-grid .item .label{font-size:.68rem}
+.mini-stat .k,.risk-item .k{font-size:.68rem}
+.fib-item .p{font-size:.68rem}
+.tf-badge,.tf-sel-btn{font-size:.68rem}
+.op-tag,.op-price-grid span,.op-price-grid strong small{font-size:.70rem}
+.review-state,.six-review-wrap td::before,.dr-wrap td::before{font-size:.68rem}
+@media(max-width:600px){
+  .modal-grid .item .label,.mini-stat .k,.risk-item .k,.fib-item .p{font-size:.70rem}
+  .tf-badge,.tf-sel-btn,.signal,.review-state,.op-tag{font-size:.70rem}
+  .op-price-grid span,.op-price-grid strong small,.dr-wrap tbody td::before,.six-review-wrap tbody td::before{font-size:.68rem}
+  #tableContainer>table tbody tr[data-id] td{font-size:.76rem}
+  #watchlistPanel table tbody td{font-size:.76rem}
+  .dr-wrap tbody td,.six-review-wrap tbody td{font-size:.74rem}
+}
+</style>
+
+<style id="v772-clarity-and-layout">
+.opportunity-panel{margin:10px 0;padding:12px;border-radius:13px;background:linear-gradient(155deg,#102638,#101b2a 75%);border:1px solid #31516a;border-right:4px solid #21b79b}
+.opportunity-head{align-items:center}.opportunity-head p{max-width:720px;line-height:1.8}
+.opportunity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 12px;padding:8px 10px;border:1px solid #31485d;border-radius:9px;background:#0c1927}
+.opportunity-toolbar label{display:flex;align-items:center;gap:8px;font-size:.72rem;color:#b8c7d8}
+.opportunity-toolbar select{min-height:38px;max-width:100%;background:#152438;color:#e7eef7;border:1px solid #40566d;border-radius:8px;padding:6px 9px}
+.op-strategy-summary{display:flex;gap:6px;flex-wrap:wrap}.op-strategy-summary span{font-size:.65rem;color:#b7c9db;border:1px solid #344c63;border-radius:8px;padding:4px 7px;background:#101f30}.op-strategy-summary b{color:#e9f5ff}
+.op-card{padding:11px}.op-primary-reason{display:grid;gap:3px;margin:0 0 9px;padding:8px 10px;border-right:3px solid #d3a74d;border-radius:8px;background:#172538;color:#e3eaf2;font-size:.72rem;line-height:1.8}.op-primary-reason b{color:#f1d18e;font-size:.67rem}.op-core-grid,.op-ready-core{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op-card-details{margin-top:9px;border-top:1px solid #2e435a;padding-top:7px}.op-card-details summary{cursor:pointer;color:#adc3d9;font-size:.68rem;font-weight:700}.op-card-details[open]{padding-bottom:4px}.op-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.op-detail-grid span{min-width:0;padding:6px 7px;background:#101e2d;border:1px solid #293e53;border-radius:7px;color:#a9bbce;font-size:.65rem;overflow-wrap:anywhere}.op-detail-grid b{color:#e3edf7}.op-card-actions{margin-top:9px}.opportunity-wait-wrap{padding:8px 10px}.opportunity-empty{line-height:1.8}
+.watchlist-disclosure{margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:10px 12px}.watchlist-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;list-style-position:inside}.watchlist-summary b{font-size:.83rem;color:#dce8f3}.watchlist-summary small{color:var(--text3);font-size:.66rem;margin-right:auto}.watchlist-content{padding-top:10px}.watchlist-content>div:first-child{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ux-disclosure{margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:9px 12px}.ux-disclosure>summary{cursor:pointer;color:#d8e4f0;font-size:.78rem;font-weight:700}.ux-disclosure[open]>summary{padding-bottom:8px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.opportunity-panel{padding:9px}.opportunity-toolbar{align-items:stretch}.opportunity-toolbar label{justify-content:space-between}.opportunity-toolbar select{flex:1}.op-strategy-summary{width:100%}.op-strategy-summary span{flex:1 1 calc(50% - 6px);text-align:center}.op-card{padding:9px}.op-card-top b{font-size:.88rem}.op-primary-reason{font-size:.69rem}.watchlist-summary small{width:100%;margin:0}.watchlist-content>div:first-child{gap:8px}.op-detail-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+<style id="v772-readability">
+/* Compact primary decision, secondary information collapsed */
+.nbx-api-disclosure{margin:8px 0}.nbx-api-disclosure>summary{display:flex;align-items:center;gap:8px;min-height:38px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:10px 0;padding:10px}
+.filters label{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.76rem}
+.filters label input,.filters label select{max-width:100%;min-width:0}
+.opportunity-panel{margin:10px 0;padding:12px}
+.opportunity-head{gap:10px;align-items:flex-start}.opportunity-head p{max-width:70ch;font-size:.74rem;line-height:1.7}
+.opportunity-toolbar{margin:8px 0}.op-strategy-summary{gap:6px}.op-strategy-summary span{padding:4px 8px;font-size:.66rem}
+.opportunity-subtitle{margin:12px 0 7px;font-size:.78rem}
+.opportunity-grid{gap:9px}.op-card{padding:11px}.op-card-top{gap:8px}.op-card-top small{font-size:.67rem}
+.op-compact-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
+.op-compact-summary span{display:flex;flex-direction:column;gap:3px;min-width:0;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#101e2d}
+.op-compact-summary small{font-size:.63rem;color:var(--text3)}.op-compact-summary b{font-size:.78rem;color:var(--text);overflow-wrap:anywhere}
+.compact-monitor-card .op-primary-reason{margin-top:7px}.compact-monitor-card .op-card-details{margin-top:8px}
+.op-card-details>summary{padding:4px 0}.op-card-details:not([open]){border-color:#26384b}
+.opportunity-wait-wrap{margin-top:8px}.opportunity-foot{font-size:.67rem;line-height:1.8;margin-top:9px}
+@media(max-width:700px){.filters{display:flex}.opportunity-head{display:block}.opportunity-counts{margin-top:7px}.op-compact-summary{gap:5px}.op-compact-summary span{padding:6px}.op-compact-summary b{font-size:.72rem}.nbx-api-disclosure{margin:7px 0}}
+</style>
+
+<style id="v790-trading-session">
+.trade-session-panel{margin:12px 0;padding:14px;border:1px solid #287d70;border-right:4px solid #00b8a9;border-radius:12px;background:linear-gradient(145deg,#10283a,#111d2e 68%,#141c31);direction:rtl;min-width:0}
+.trade-session-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.trade-session-head h2{font-size:.98rem;color:#b9f5ed;font-weight:800}
+.trade-session-head p{margin-top:5px;color:#a9bdcf;font-size:.72rem;line-height:1.9;max-width:76ch}
+.trade-session-actions{display:flex;align-items:end;gap:7px;flex-wrap:wrap}
+.trade-session-limit-label{display:flex;flex-direction:column;gap:4px;color:#a9bdcf;font-size:.68rem}
+.trade-session-limit-label select{min-height:42px;padding:6px 10px;border:1px solid #40556c;border-radius:8px;background:#0d1928;color:#edf5fb}
+.trade-session-actions button{min-height:42px;white-space:normal}
+.trade-session-actions button:disabled{opacity:.45;cursor:not-allowed}
+.trade-session-start:not(:disabled){background:#145c50;border-color:#238d78;color:#eafff8}
+.trade-session-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 8px}
+.trade-session-stats span{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px;border:1px solid #344d66;border-radius:8px;background:#0d1928}
+.trade-session-stats small{font-size:.64rem;color:#9eb4c9}.trade-session-stats b{font-size:.84rem;color:#e8f2f8;overflow-wrap:anywhere}
+.trade-session-progress{height:7px;border-radius:99px;background:#26384d;overflow:hidden}.trade-session-progress span{display:block;width:0;height:100%;background:#00b8a9;transition:width .25s ease}
+.trade-session-message{margin:9px 0;padding:8px 10px;border:1px solid #344d66;border-radius:8px;background:#0d1928;color:#d4e4ef;font-size:.72rem;line-height:1.9}
+.trade-session-message.good{border-color:#287d70;color:#85e4be}.trade-session-message.warn{border-color:#8a682e;color:#ffdc8b}.trade-session-message.bad{border-color:#8b424d;color:#ffabb0}
+.trade-session-authorization{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;padding:8px 10px;border:1px solid #80652f;border-radius:8px;background:#241f16;color:#ffdf9a;font-size:.7rem;line-height:1.9}.trade-session-authorization span{flex:1;min-width:220px}.trade-session-authorization button{min-height:38px;white-space:normal}
+.trade-session-diagnosis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:7px 0}.trade-session-diagnosis span{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid #344d66;border-radius:8px;background:#0d1928}.trade-session-diagnosis small{font-size:.64rem;color:#9eb4c9}.trade-session-diagnosis b{font-size:.9rem;color:#e8f2f8}
+.trade-session-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:8px;margin-top:9px}
+.trade-session-card{min-width:0;padding:10px;border:1px solid #344d66;border-radius:9px;background:#0d1928}
+.trade-session-card.ready{border-color:#238d68;background:linear-gradient(145deg,#102c29,#0d1928 75%)}
+.trade-session-card.wait{border-color:#80652f}.trade-session-card.blocked{border-color:#89414d}
+.trade-session-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.trade-session-card-top b{font-size:.88rem;color:#f1f5f9}.trade-session-card-top small{display:block;color:#9eb2c7;font-size:.64rem;margin-top:2px}
+.trade-session-tag{padding:3px 7px;border-radius:999px;font-size:.62rem;font-weight:800;white-space:nowrap;background:#3b3019;color:#ffdc8b;border:1px solid #80652f}
+.trade-session-card.ready .trade-session-tag{background:#153d31;color:#68e0ad;border-color:#267e5e}
+.trade-session-card.blocked .trade-session-tag{background:#47232c;color:#ffabb0;border-color:#88434d}
+.trade-session-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.trade-session-values span{min-width:0;padding:6px 7px;border:1px solid #293e55;border-radius:7px;background:#101f30}
+.trade-session-values small{display:block;color:#91a7bd;font-size:.61rem}.trade-session-values b{display:block;color:#e6eef7;font-size:.72rem;overflow-wrap:anywhere;margin-top:2px}
+.trade-session-values .positive{color:#62dfa8}.trade-session-values .negative{color:#ff969d}
+.trade-session-reason{font-size:.67rem;color:#c5d5e4;line-height:1.8;margin-top:7px;overflow-wrap:anywhere}
+.trade-session-card-actions{display:flex;gap:6px;margin-top:8px}.trade-session-card-actions button{flex:1;min-height:38px;font-size:.68rem;white-space:normal}
+.trade-session-report{margin-top:10px;padding:9px 11px;border:1px solid #344d66;border-radius:8px;background:#0d1928}
+.trade-session-report summary{cursor:pointer;color:#c8d9e8;font-size:.74rem;font-weight:700}
+.trade-session-report[open] summary{padding-bottom:8px;border-bottom:1px solid #2c4056;margin-bottom:8px}
+.trade-session-report table{width:100%;min-width:0;border-collapse:collapse;font-size:.68rem}
+.trade-session-report th,.trade-session-report td{padding:6px;text-align:right;border-bottom:1px solid #26384d;overflow-wrap:anywhere}
+.trade-session-report th{color:#9fb4c9}.trade-session-report td{color:#d9e5ef}
+.trade-session-report .trade-session-event{padding:7px 8px;margin:5px 0;background:#101f30;border:1px solid #2c4056;border-radius:7px;font-size:.68rem;line-height:1.8}
+.trade-session-foot{margin-top:9px;color:#91a6bb;font-size:.65rem;line-height:1.9}
+.op-card.forming{border-color:#55718f;background:linear-gradient(145deg,#17283c,#0d1928 76%)}
+.op-tag.forming{background:#20364c;color:#b8d7f0;border:1px solid #466985}
+#nearEntryOpportunityCount,#formingOpportunityCount{margin-right:6px}
+#nearEntryOpportunityList .op-card,#formingOpportunityList .op-card{height:100%}
+#formingOpportunityList{margin-top:8px}
+@media(max-width:700px){.trade-session-panel{padding:10px}.trade-session-head h2{font-size:.88rem}.trade-session-head p{font-size:.68rem}.trade-session-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.trade-session-limit-label{grid-column:1/-1}.trade-session-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-session-grid{grid-template-columns:1fr}.trade-session-card{padding:9px}.trade-session-authorization{align-items:stretch}.trade-session-authorization button{width:100%}.trade-session-report{overflow-x:auto}.trade-session-report table{font-size:.63rem}}
+</style>
+
+
+<style id="v7913-filter-and-session-preview-layout">
+.filters .signal-filter-field{grid-column:span 2;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+.filters .signal-filter-field select{width:100%;min-width:0;max-width:100%;min-height:40px}
+.filters .signal-filter-field optgroup{font-weight:800;color:#9fd9d0}
+.filters .signal-filter-field option{font-weight:500}
+.trade-session-card.preview{border-color:#37647b;background:linear-gradient(145deg,#13283a,#111d2c)}
+.trade-session-card.preview .trade-session-tag{color:#c4e7ef;border-color:#37647b;background:#183345}
+.trade-session-preview-note{margin:8px 0;padding:8px 10px;border:1px solid #35566d;border-radius:8px;background:#102335;color:#bdd2e2;font-size:.7rem;line-height:1.8}
+@media(max-width:700px){
+ .filters .signal-filter-field{grid-column:1/-1;width:100%;grid-template-columns:1fr;align-items:stretch;gap:5px}
+ .filters .signal-filter-field select{width:100%;max-width:none;min-height:44px}
+ .filters.open .signal-filter-field{display:grid}
+}
+</style>
+
+<style id="v7913-home-categories">
+/* دسته‌بندی صفحه اصلی: نمایش کارت‌محور و تاشو برای کاهش ازدحام */
+.home-method-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;padding:8px 11px;border:1px solid #29465b;border-radius:10px;background:#0f1d2c;color:#b5c8da;font-size:.72rem;line-height:1.8}
+.home-method-note b{color:#d9f4ef}
+.home-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:10px 0 15px;direction:rtl;align-items:start}
+.home-category{min-width:0;margin:0;padding:0;border:1px solid #2c4056;border-radius:13px;background:linear-gradient(150deg,#142238,#101b2c);box-shadow:0 5px 16px #02071125;overflow:hidden}
+.home-category>summary{list-style:none;cursor:pointer;min-height:88px;padding:13px 14px;display:grid;grid-template-columns:42px minmax(0,1fr) auto 16px;grid-template-rows:auto auto;column-gap:11px;align-content:center;align-items:center;position:relative}
+.home-category>summary::-webkit-details-marker{display:none}
+.home-category>summary::after{content:'⌄';grid-column:4;grid-row:1/3;align-self:center;color:#8ba5bf;font-size:1.25rem;transition:transform .18s}
+.home-category[open]>summary::after{transform:rotate(180deg)}
+.home-category-icon{grid-column:1;grid-row:1/3;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#20384e;border:1px solid #36556e;font-size:1.18rem}
+.home-category-title{grid-column:2;grid-row:1;font-size:.88rem;color:#eff7ff;font-weight:800;line-height:1.6;min-width:0}
+.home-category-desc{grid-column:2;grid-row:2;font-size:.68rem;color:#9eb0c4;line-height:1.65;min-width:0}
+.home-category-count{grid-column:3;grid-row:1/3;margin-left:19px;padding:3px 7px;border-radius:20px;border:1px solid #354c62;background:#102033;color:#b5cadd;font-size:.62rem;white-space:nowrap;align-self:start}
+.home-category[open]{border-color:#3a7180;box-shadow:0 7px 22px #02091455}
+.home-category[open]>summary{background:#172a3d;border-bottom:1px solid #29465a}
+.home-category-body{padding:10px 12px 13px;min-width:0}
+.home-category-body>.trade-session-panel:first-child{margin-top:0}
+.home-category-body>.opportunity-panel:first-child{margin-top:0}
+.home-category-body .filters{margin-top:0}
+.home-category-body .table-wrapper{margin-bottom:4px}
+.home-category-tools{display:grid;gap:10px}
+.home-category-tools>.v4-connection{margin:0}
+.home-help-disclosure{margin:0 0 10px;border:1px solid #3b5064;background:#122033;border-radius:10px;padding:8px 11px}
+.home-help-disclosure>summary{cursor:pointer;color:#c5d5e5;font-size:.76rem;font-weight:700}
+.home-help-disclosure #connectionGuide{margin:9px 0 0}
+.header-tools{display:inline-block;position:relative;max-width:100%;margin-inline-start:auto}
+.header-tools>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 11px;border:1px solid #3a526a;border-radius:8px;background:#192b40;color:#d9e7f5;font-size:.72rem;font-weight:700;white-space:nowrap}
+.header-tools>summary::-webkit-details-marker{display:none}
+.header-tools[open]>summary{border-color:var(--accent);color:var(--accent2)}
+.header-tools-body{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px;padding:9px;border:1px solid #2d4359;border-radius:9px;background:#0e1928}
+.header-tools-body .refresh-btn{min-height:36px}
+.header-tools-body .diag{flex:1 1 100%;padding-top:4px}
+.home-category:focus-within>summary,.home-help-disclosure:focus-within>summary,.header-tools:focus-within>summary{outline:2px solid #00b8a9;outline-offset:2px}
+@media(max-width:760px){
+ .home-category-grid{grid-template-columns:1fr;gap:8px;margin:8px 0 12px}
+ .home-category>summary{min-height:76px;padding:10px 11px;grid-template-columns:38px minmax(0,1fr) auto 14px;column-gap:9px}
+ .home-category-icon{width:38px;height:38px;border-radius:10px;font-size:1.05rem}
+ .home-category-title{font-size:.82rem}
+ .home-category-desc{font-size:.65rem}
+ .home-category-count{font-size:.59rem;margin-left:17px}
+ .home-category-body{padding:8px}
+ .header-tools{width:100%;margin:2px 0 0}
+ .header-tools>summary{width:100%;min-height:42px}
+ .header-tools-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .header-tools-body .refresh-btn{width:100%;min-width:0;white-space:normal;line-height:1.5;padding:7px}
+ .header-tools-body #diagBar{grid-column:1/-1}
+ .header-tools #eventsBtn,.header-tools #proxyBtn,.header-tools #testSoundBtn,.header-tools #diagBar,.status-bar #analysisBadge{display:inline-flex!important}
+ .home-method-note{font-size:.68rem;margin:7px 0 9px}
+}
+@media(min-width:761px){.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+#quickSignals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:6px;margin-top:8px}
+#quickSignals button{display:flex;align-items:center;justify-content:space-between;padding:8px;min-height:44px;font:inherit;font-size:.77rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:9px}
+#quickSignals b{color:var(--accent);padding-inline:4px}#quickSignals [aria-pressed=true]{border-color:var(--accent);background:#124344}#filterHint{font-size:.78rem;color:var(--yellow);line-height:1.9}
+</style><style id="v7913-report">
+.diagnostics-report{overflow-wrap:anywhere}
+.diagnostics-report table thead{display:table-header-group}
+.diagnostics-report table tbody{display:table-row-group}
+.diagnostics-report table{display:table!important;table-layout:fixed;width:100%!important;min-width:0!important;direction:rtl}
+.diagnostics-report table :is(th,td){display:table-cell!important;position:static!important;white-space:normal!important;overflow-wrap:anywhere;min-width:0!important;padding:7px 3px!important;font-size:.72rem;text-align:center;line-height:1.65}
+.diagnostics-report table :is(th,td):first-child{width:34%;text-align:right}
+.diagnostics-report table th{position:sticky!important;top:0;z-index:1;background:var(--bg2,#182638)}
+.diagnostics-report table tbody td:not(:first-child){direction:ltr;font-variant-numeric:tabular-nums}
+</style>
+<style>
+.trade-session-authorization.confirmed{border-color:#267852;background:#102e24;color:#91f5bc}
+#costReview .v4-actions,#settingsForm .v4-actions{display:flex;flex-wrap:wrap;gap:8px}
+#costReview .v4-actions button,#settingsForm button{min-height:44px;white-space:normal}
+#costReview #saveReviewedCosts,#settingsForm #saveSettings{background:#076555;color:white;border-color:#28b698}
+#costReviewError:not(:empty),#settingsError:not(:empty){color:#ffd1cb;border:1px solid #ae5f5a;border-radius:9px;padding:10px;background:#3a2128}
+#settingsHint{color:#ffdf9a}
+.trade-session-authorization span{min-width:0;flex:1 1 230px;overflow-wrap:anywhere}
+.entry-status{display:grid;gap:4px;direction:rtl;text-align:right;font-size:.75rem;line-height:1.8;white-space:normal;overflow-wrap:anywhere}
+td .entry-status{min-width:155px;max-width:265px}.entry-status .permitted{color:var(--green)}.entry-status small{font-size:.72rem;color:var(--text2)}
+@media(max-width:700px){#tableContainer td:has(.entry-status){display:block!important;grid-column:1/-1;width:100%;white-space:normal!important}td .entry-status{max-width:none;min-width:0}}
+</style>
+<style id="network-panel-7919">
+.feed-panel{margin:0 0 12px;padding:9px 12px;line-height:1.95;direction:rtl;text-align:right;background:#111e30;color:#d4e3f1;border:1px solid #324862;border-radius:12px;font-size:.8rem;overflow-wrap:anywhere;min-width:0}
+.feed-panel summary{cursor:pointer;color:#83d7f4;font-weight:700}
+.feed-panel[data-severity="temporary"] summary,.feed-panel .temporary strong,.error-bar.transient{color:#ffd089}
+.error-bar.transient{background:#30291f;border-color:#725628}
+.feed-panel[data-severity="persistent"] summary,.feed-panel .persistent strong{color:#ff9da5}
+.feed-panel summary:focus-visible{outline:2px solid #83d7f4}
+.feed-panel p{margin:5px 0;color:#b9cfe1}
+#feedSamples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+#feedSamples>div,#feedAlerts>div{border-radius:8px;padding:7px 10px;background:#1b2c40}
+#feedAlerts{max-height:40vh;overflow:auto}
+#feedAlerts>div{margin:6px 0}
+</style>
+<link rel="stylesheet" href="./mobile.css">
+<link rel="stylesheet" href="./adaptive.css"/>
+</head>
+<body>
+<div class="container" id="app">
+<header>
+<h1><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17V9m5 11V4m5 13V8m5 5V3"/><path stroke-width="4" d="M4 14v-2m5 3V8m5 6v-3m5-2V6"/></svg>پایش بازار نوبیتکس <bdi>v7.9.40</bdi></h1>
+<div class="status-bar">
+<span><span class="dot yellow" id="statusDot"></span><span id="statusText">در انتظار دریافت آمار بازار</span></span>
+<span class="last-update" id="lastUpdate">هنوز داده‌ای دریافت نشده است</span>
+<span class="badge-count" id="countBadge">۰ بازار تتری</span>
+<span class="badge-count" id="analysisBadge">بررسی: ۰/۰</span>
+<button class="refresh-btn" id="refreshBtn" type="button">↻ به‌روزرسانی</button>
+<button class="refresh-btn" id="pauseBtn" type="button">⏸ توقف اسکن</button><details class="header-tools" id="headerAdvancedTools"><summary>⚙ تنظیمات و اعلان‌ها</summary><div class="header-tools-body"><button aria-pressed="false" class="refresh-btn" id="backgroundMonitorBtn" title="فعال‌سازی پایش مداوم در پس‌زمینه؛ همراه با اعلان دائمی و مصرف باتری" type="button">⏱ پایش پس‌زمینه خاموش</button><button class="refresh-btn" id="eventsBtn" type="button">گزارش رخدادها</button><button class="refresh-btn" id="proxyBtn" title="تنظیم پروکسی" type="button">⚙ اتصال و ریسک</button>
+<button class="refresh-btn" id="notifBtn" title="فعال‌سازی اعلان؛ صدا جداگانه فعال می‌شود" type="button">🔔 اعلان خاموش</button>
+<button class="refresh-btn" id="testNotificationBtn" title="ارسال یک اعلان آزمایشی، بدون فعال کردن هشدارهای خودکار" type="button">🔔 تست اعلان</button>
+<button class="refresh-btn" id="testSoundBtn" title="فعال‌سازی مستقل صدا؛ بدون درخواست مجوز اعلان" type="button">🔊 صدا خاموش</button>
+<span class="diag" id="diagBar">نوبیتکس: آماده‌سازی اتصال • داده بازار: دریافت نشده • صف درخواست: آماده</span></div></details>
+</div>
+</header>
+<section id="adaptiveDesk" aria-label="میز تصمیم‌یار تطبیقی"></section>
+<div class="trade-session-authorization" id="costStatus"><span id="tradeSessionAuthorizationStatus" role="status"></span><button type="button" class="refresh-btn" id="tradeSessionOpenSettingsBtn">بررسی و تأیید تنظیمات</button></div>
+<section class="home-category quick-search">
+<form id="lookupForm"><label for="lookupSymbol">جستجوی ارز</label><input style="flex:1;min-width:100px;padding:8px" id="lookupSymbol" type="search" dir="ltr" placeholder="BTC / USDT" maxlength="32" required autocomplete="off"><button type="submit" class="refresh-btn" id="lookupButton">تحلیل فوری</button></form>
+<div role="status" id="lookupStatus"></div>
+<details id="pullbackPanel" style="margin-top:10px"><summary style="cursor:pointer">پایش آزمایشی پولبک و قیمت اقتصادی <span id="pullbackCount"></span></summary>
+<p>فقط شبیه‌سازی با دادهٔ نوبیتکس؛ قیمت برآوردی با فرض ثابت ماندن درصد اسپرد است. لمس قیمت مجوز خرید نیست. نتایج در خروجی ارزیابی مجوزها ثبت می‌شوند.</p>
+<div id="pullbackResults" style="overflow-wrap:anywhere;line-height:1.9"></div></details>
+<details id="permitPanel" style="margin-top:10px"><summary style="cursor:pointer">ارزیابی عملکرد واقعی مجوزهای ورود</summary>
+<p>از زمان نصب این نسخه، هر مجوز با نماد و کندل ماشه ثبت می‌شود. مبنا قیمت مرجع است، نه معاملهٔ انجام‌شده در حساب شما. اولین برخورد به هدف یا حد ضرر در ۲۸۸ کندل کامل ۵ دقیقه‌ای نوبیتکس بررسی می‌شود؛ در پایان دوره قیمت بسته‌شدن ملاک است. بازده مدل پس از کارمزد، لغزش و اثر اسپرد محاسبه می‌شود. موارد باز، ناقص یا مبهم (از جمله لمس در کندل ناقص صدور) در نرخ برد نیستند.</p>
+<button class="refresh-btn" type="button" id="permitRefresh">به‌روزرسانی ارزیابی</button> <button class="refresh-btn" type="button" id="signals39">دفتر سیگنال و معامله</button> <button class="refresh-btn" type="button" id="permitExport">خروجی JSON مجوزها</button>
+<div id="permitResults"></div></details></section>
+<div class="home-category-grid" aria-label="دسته‌بندی بخش‌های سامانه">
+  <details class="home-category" id="homeGroupOpportunities">
+    <summary><span class="home-category-icon" aria-hidden="true">🎯</span><span class="home-category-title">فرصت‌یابی و جلسات</span><span class="home-category-desc">جلسه معاملاتی، فرصت‌های آماده و نامزدهای پایش</span><span class="home-category-count">۳ بخش</span></summary>
+    <div class="home-category-body"><section class="trade-session-panel" id="tradingSessionPanel" aria-live="polite">
+  <div class="trade-session-head">
+    <div>
+      <h2>⏱ جلسه پایش ۱۵ تا ۶۰ دقیقه‌ای</h2>
+      <p>حین اسکن، پیش‌نمایش موقت نامزدهای پایش به‌روز می‌شود. شروع جلسه پس از تکمیل اسکن امکان‌پذیر است. با شروع جلسه، همین فهرست برای مدت انتخابی شما پایش می‌شود. مجوز اقتصادی/ریسک جداگانه کنترل می‌شود؛ پایش یک ارز به معنی اجازه خرید آن نیست.</p>
+    </div>
+    <div class="trade-session-actions">
+      <label class="trade-session-limit-label" for="tradeSessionMinutes">مدت جلسه
+        <select id="tradeSessionMinutes"><option value="15">۱۵ دقیقه</option><option value="30" selected>۳۰ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="60">۶۰ دقیقه</option></select>
+      </label>
+      <label class="trade-session-limit-label" for="tradeSessionLimit">تعداد نامزدها
+        <select id="tradeSessionLimit">
+          <option value="8">۸ ارز</option><option value="10">۱۰ ارز</option><option value="12" selected>۱۲ ارز</option><option value="15">۱۵ ارز</option>
+        </select>
+      </label>
+      <button class="refresh-btn trade-session-start" id="tradeSessionStartBtn" type="button" disabled>شروع جلسه ۳۰ دقیقه‌ای</button>
+      <button class="refresh-btn" id="tradeSessionEndBtn" type="button" disabled>پایان جلسه</button>
+    </div>
+  </div>
+  <div class="trade-session-stats">
+    <span><small>پیشرفت اسکن</small><b id="tradeSessionScan">۰ / ۰</b></span>
+    <span><small>زمان باقی‌مانده</small><b id="tradeSessionRemaining" dir="ltr">۳۰:۰۰</b></span>
+    <span><small>نامزدهای منتخب / فعال</small><b id="tradeSessionCandidates">۰</b></span>
+    <span><small>فرصت‌های تأییدشده در جلسه</small><b id="tradeSessionConfirmed">۰</b></span>
+  </div>
+  <div class="trade-session-progress" aria-hidden="true"><span id="tradeSessionProgressBar"></span></div>
+  <div class="trade-session-message" id="tradeSessionMessage">برای شروع، ابتدا تحلیل تمام بازارهای موجود باید به پایان برسد. انتخاب نامزدها مستقل از فیلترهای جدول انجام می‌شود؛ ۷۰٪ ظرفیت به فرصت‌های جدید و ۳۰٪ به بهترین فرصت‌های بازگشتی اختصاص دارد.</div>
+  <div class="trade-session-grid" id="tradeSessionCandidateList"><div class="opportunity-empty">در جریان اسکن، پیش‌نمایش نامزدهای برتر به‌صورت موقت اینجا نمایش داده می‌شود؛ شروع جلسه با دکمه بالا انجام می‌شود.</div></div>
+  <details class="trade-session-report" id="tradeSessionReportDetails">
+    <summary>گزارش آخرین جلسه معاملاتی</summary>
+    <div id="tradeSessionReport"><div class="opportunity-empty">هنوز جلسه‌ای به پایان نرسیده است.</div></div>
+  </details>
+  <div class="trade-session-foot">این جلسه سفارش ثبت نمی‌کند. «آماده بررسی ورود» صرفاً هشدار تصمیم‌یار است. تعلیق تب یا محدودیت باتری گوشی می‌تواند پایش را متوقف کند. در اندروید، مجوز اعلان برای دریافت هشدار لازم است، نه برای ادامهٔ پایش.</div>
+</section><section aria-live="polite" class="opportunity-panel" id="entryOpportunityPanel">
+<div class="opportunity-head">
+<div><b>🎯 پیشنهادهای معاملاتی نوبیتکس</b><p>چهار الگوی مستقل برای کشف فرصت بررسی می‌شوند. امتیاز کشف و قابلیت معامله فقط برای رتبه‌بندی پایش‌اند؛ مجوز ورود تنها پس از تأیید کندل بسته‌شده، هزینه‌ها و شروط ریسک صادر می‌شود.</p></div>
+<div class="opportunity-counts"><span id="opReadyCount">ماشۀ ورود تأییدشده: ۰</span><span id="opWaitCount">در انتظار تکمیل شروط: ۰</span><span id="opAuthorizedWaitCount">منتظر تأیید نهایی با مجوز پایه: ۰</span><span id="opNearConfirmCount">فرصت نزدیک به تأیید؛ فقط پایش: ۰</span><span id="opSurveillanceCount">واجد شرایط پایش ۵m/۱۵m: ۰</span><span id="opScannedCount">بررسی‌شده: ۰</span><span id="opTodayCount">فرصت‌های تأییدشده امروز در این دستگاه: ۰ نماد</span></div>
+<div class="op-strategy-summary" id="opTodayList" style="overflow-wrap:anywhere"></div>
+<div class="op-strategy-summary" id="entryDelivery" role="status"></div>
+</div>
+<div class="opportunity-toolbar"><label for="opportunityStrategyFilter">فیلتر استراتژی <select id="opportunityStrategyFilter"><option value="all" selected>همه استراتژی‌ها</option><option value="trend">ادامه روند</option><option value="pullback">اصلاح و بازگشت</option><option value="range">برگشت از کف محدوده</option><option value="breakout">شکست و بازآزمایی</option><option value="recovery">بهبود ۱ساعته؛ فقط پایش</option><option value="legacy">الگوی اولیه؛ بازسازی موتور قدیمی</option></select></label><div class="op-strategy-summary" id="opStrategySummary"></div></div>
+<div class="opportunity-subtitle">فرصت‌های آماده بررسی ورود</div>
+<div class="opportunity-grid" id="opportunityReadyList"><div class="opportunity-empty">هنوز فرصت دارای تمام شروط ورود تأیید نشده است. این بخش فقط فرصت‌هایی را نمایش می‌دهد که دروازه نهایی ریسک و ماشه کندل بسته‌شده را گذرانده‌اند.</div></div>
+<details class="opportunity-wait-wrap"><summary>نامزدهای در انتظار تکمیل شروط <span id="opportunityWaitSummary">۰ مورد</span></summary><div class="opportunity-grid compact" id="opportunityWaitList"></div></details>
+<div class="opportunity-subtitle">نزدیک ورود؛ فقط یک تأیید کندلی باقی مانده، بدون مجوز خرید <span class="badge-count" id="nearEntryOpportunityCount">۰ مورد</span></div>
+<div class="opportunity-grid" id="nearEntryOpportunityList"><div class="opportunity-empty">این بخش فقط نامزدهای دارای مجوز پایه با یک تأیید کندلی باقی‌مانده را نشان می‌دهد.</div></div>
+<details class="opportunity-wait-wrap"><summary>فرصت‌های نزدیک به تأیید؛ فقط پایش و بدون مجوز خرید <span id="formingOpportunityCount">۰ مورد</span></summary><div class="opportunity-grid compact" id="formingOpportunityList"><div class="opportunity-empty">هنوز فرصت در حال شکل‌گیری ثبت نشده است.</div></div><div class="opportunity-foot">این گروه فقط برای بررسی و پایش نزدیک است. ممکن است یک مانع محدود ساختاری/فنی یا تأیید هزینه باقی مانده باشد؛ هیچ‌یک از شروط سخت ورود را دور نمی‌زند و به معنی مجوز خرید نیست.</div></details>
+<details class="opportunity-wait-wrap"><summary>نمادهای مسدود یا فاقد شرط سخت <span id="opportunityBlockedSummary">۰ مورد</span></summary><div class="opportunity-grid compact" id="opportunityBlockedList"></div></details>
+<div class="opportunity-foot">«امتیاز فرصت» ابزار رتبه‌بندی است و احتمال برد نیست. آماده بررسی ورود به معنی ارسال سفارش نیست؛ سامانه فقط تصمیم‌یار است و سفارش خودکار ثبت نمی‌کند.</div>
+</section><section aria-live="polite" class="opportunity-panel monitor-candidates-panel" id="monitorCandidatesPanel">
+<details class="monitor-collapse" id="monitorCandidatesDetails">
+<summary>
+<div class="monitor-summary-text">
+<b>👀 نامزدهای پایش (مستقل از فیلتر و واچ‌لیست)</b>
+<small>نامزدهای خام، واجد شرایط و نمادهای در صف پایش ۱۵m/۵m؛ این فهرست به‌معنای توصیه خرید نیست.</small>
+</div>
+<div class="opportunity-counts"><span id="monitorRawCount">نامزد خام: ۰</span><span id="monitorQualifiedCount">نامزد واجد شرایط: ۰</span><span id="monitorActiveCount">پایش ۵m/۱۵m: ۰</span><span id="monitorTriggerCount">دروازه ورود: ۰</span></div>
+</summary>
+<div class="monitor-collapse-body">
+<p class="monitor-summary-description">نامزدهای دارای داده معتبر و الگوی بالقوه، حتی پیش از تأیید R/R یا هزینه‌ها، در صف ۱۵m/۵m قرار می‌گیرند. این پایش صرفاً رصد است و شروط نهایی ورود را دور نمی‌زند.</p>
+<div class="opportunity-grid" id="monitorCandidateList"><div class="opportunity-empty">پس از تکمیل تحلیل نمادهای بازار، نامزدهای پایش مستقل از فیلترهای صفحه و واچ‌لیست نمایش داده می‌شوند.</div></div>
+<div class="opportunity-foot">تمام موانع سخت و نرم هر نامزد در کارت آن قابل مشاهده است. نمادهای این بخش با فرصت‌های ورود تأییدشده اشتباه گرفته نشوند.</div>
+</div>
+</details>
+</section></div>
+  </details>
+  <details class="home-category" id="homeGroupWatchlist">
+    <summary><span class="home-category-icon" aria-hidden="true">⭐</span><span class="home-category-title">واچ‌لیست و مدیریت ارزها</span><span class="home-category-desc">افزودن، حذف، بررسی و خروجی گرفتن از نمادهای منتخب</span><span class="home-category-count">مدیریت</span></summary>
+    <div class="home-category-body"><details id="watchlistPanel" class="watchlist-disclosure"><summary class="watchlist-summary"><b>⭐ واچ‌لیست شخصی</b><span class="badge-count" id="watchlistCount">۰ ارز</span><small>برای مشاهده و مدیریت نمادها باز کنید</small></summary><div class="watchlist-content">
+<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>مدیریت نمادهای منتخب</b><div style="font-size:.72rem;color:var(--text3);margin-top:4px">نامزدهای خام و واجد شرایط پایش اولیه و ارزهای در انتظار ماشه را جداگانه اضافه کنید؛ هیچ‌یک به‌تنهایی سیگنال خرید نیستند.</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="refresh-btn" id="addEarlyBtn" type="button">＋ افزودن نامزدهای خام</button><button class="refresh-btn" id="addEarlyQualifiedBtn" type="button">＋ افزودن نامزدهای واجد شرایط</button><button class="refresh-btn" id="addAwaitBtn" type="button">＋ افزودن نتایج فیلتر «منتظر تأیید نهایی»</button><button class="refresh-btn" id="exportWatchlistBtn" type="button">⇩ خروجی CSV</button><button class="refresh-btn" id="clearWatchlistBtn" type="button">پاک‌کردن واچ‌لیست</button></div></div>
+<div class="watchlist-manual-add" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
+<label for="watchManualSymbol" style="flex:1;min-width:180px">افزودن دستی بازار تتری فعال <input autocapitalize="characters" autocomplete="off" id="watchManualSymbol" inputmode="text" maxlength="28" placeholder="مثلاً BTC یا BTCUSDT" style="width:100%;margin-top:5px" type="text"/></label>
+<button class="refresh-btn" id="watchManualAddBtn" type="button">＋ افزودن نماد</button>
+<button class="refresh-btn" id="watchAddFilteredBtn" type="button">＋ افزودن همه نتایج فیلتر</button>
+</div>
+<div class="table-wrapper" style="margin-top:10px"><table><thead><tr><th>ارز</th><th>Snapshot</th><th>وضعیت فعلی</th><th>روند / کیفیت</th><th>ورود</th><th>هدف</th><th>حد ضرر</th><th>R/R خالص</th><th>آخرین بررسی</th><th>عملیات</th></tr></thead><tbody id="watchlistBody"><tr><td colspan="10">در حال بارگذاری واچ‌لیست ذخیره‌شده…</td></tr></tbody></table></div><div style="font-size:.7rem;color:var(--text3);margin-top:8px">واچ‌لیست فقط در همین مرورگر ذخیره می‌شود. سفارش‌گذاری یا اتصال حساب نوبیتکس انجام نمی‌شود.</div></div></details></div>
+  </details>
+  <details class="home-category" id="homeGroupMarket">
+    <summary><span class="home-category-icon" aria-hidden="true">📊</span><span class="home-category-title">تحلیل بازار و فیلترها</span><span class="home-category-desc">جست‌وجو، فیلتر سیگنال، وضعیت اسکن و جدول همه بازارها</span><span class="home-category-count">بازار</span></summary>
+    <div class="home-category-body"><div id="quickSignals" role="group" aria-label="فیلتر سریع"><button data-quick-signal="all">همه بازارها <b>۰</b></button><button data-quick-signal="surveillance">فقط پایش <b>۰</b></button><button data-quick-signal="await">منتظر تأیید نهایی <b>۰</b></button><button data-quick-signal="technical">ماشه فنی <b>۰</b></button><button data-quick-signal="ready">مناسب ورود (تأیید نهایی) <b>۰</b></button></div><div id="filterHint"></div><div class="filters">
+<label>🔎 جستجو:<input id="searchInput" placeholder="BTC, ETH..." style="width:120px;" type="text"/></label>
+<label>🔍 فیلتر روند:
+<select id="trendFilter">
+<option selected="selected" value="all">همه</option>
+<option value="strong_bull">صعودی قوی</option>
+<option value="bull">صعودی</option>
+<option value="neutral">خنثی</option>
+<option value="bear">نزولی</option>
+<option value="strong_bear">نزولی قوی</option>
+</select>
+</label>
+<label class="signal-filter-field" title="دسته‌بندی وضعیت بازار؛ گروه‌ها برای پیدا کردن سریع‌تر فیلترها جدا شده‌اند">🎯 فیلتر سیگنال:
+<select id="signalFilter">
+<optgroup label="نمایش کلی">
+<option data-l="همه بازارها" value="all" selected="selected">همه بازارها (۰)</option>
+<option data-l="فقط خرید تأییدشده" value="buyish">فقط خرید تأییدشده (۰)</option>
+<option data-l="ترکیبی: ورود، انتظار و برگشت" value="longCandidates">ترکیبی: ورود، انتظار و برگشت (۰)</option>
+</optgroup>
+<optgroup label="ورود و تأیید نهایی">
+<option data-l="ماشه فنی ۵ و ۱۵ دقیقه؛ مستقل از مجوز ورود" value="technical">ماشه فنی (۰)</option>
+<option data-l="ورود تأییدشده" title="تمام شروط فنی، اقتصادی، ریسک و ماشه کندل باید تأیید شده باشد" value="ready">ورود تأییدشده (۰)</option>
+<option data-l="منتظر تأیید نهایی؛ مجوز پایه معتبر" title="در انتظار تشکیل ماشه یا پایداری آن با مظنهٔ تازه؛ بدون مجوز ورود" value="await">منتظر تأیید نهایی؛ مجوز پایه معتبر (۰)</option>
+</optgroup>
+<optgroup label="پایش نامزدها؛ بدون مجوز خرید">
+<option data-l="پایش نزدیک؛ بدون مجوز خرید" value="near">پایش نزدیک؛ بدون مجوز خرید (۰)</option>
+<option data-l="پایش ۵m/۱۵m؛ بدون مجوز ورود" value="surveillance">واجد شرایط پایش ۵m/۱۵m (۰)</option>
+<option data-l="نامزد خام پایش" value="early">نامزد خام پایش (۰)</option>
+<option data-l="نامزد واجد شرایط پایش" value="earlyQualified">نامزد واجد شرایط پایش (۰)</option>
+</optgroup>
+<optgroup label="روند و الگوی فنی">
+<option data-l="تأیید روند؛ بدون ماشه خرید" value="mtfReady">تأیید روند؛ بدون ماشه خرید (۰)</option>
+<option data-l="در انتظار تأیید روند" value="mtfAwait">در انتظار تأیید روند (موتور عمومی) (۰)</option>
+<option data-l="الگوی برگشت" value="reversal">الگوی برگشت (۰)</option>
+<option data-l="خرید تأییدنشده" value="unconfirmed">خرید تأییدنشده (۰)</option>
+</optgroup>
+<optgroup label="رد، ریسک یا داده ناکافی">
+<option data-l="رد؛ وضعیت نزولی" value="reject">رد (نزولی) (۰)</option>
+<option data-l="مسدود؛ شروط روند ۴H" value="blocked">مسدود (رژیم ۴ساعته) (۰)</option>
+<option data-l="مسدود؛ هزینه یا نقدشوندگی" value="riskblocked">مسدود به علت هزینه یا نقدشوندگی (۰)</option>
+<option data-l="داده اجباری نامعتبر" value="insufficient">داده اجباری نامعتبر (۰)</option>
+<option data-l="در حال تحلیل" value="pending">در حال تحلیل (۰)</option>
+</optgroup>
+</select>
+</label>
+<label>📊 حداقل کیفیت:<input id="minScore" max="100" min="0" step="5" style="width:55px;" type="number" value="0"/></label>
+<label>📈 حداقل R/R خالص:<input id="minRR" min="0" step="0.1" style="width:55px;" type="number" value="0"/></label>
+<label title="فقط سیگنال‌های تأییدشده"><input id="onlyConfirmed" type="checkbox"/> فقط تأییدشده</label>
+<label title="فقط ارزهایی که ایچیموکو در آن‌ها صعودی است"><input id="ichiFilter" type="checkbox"/> ایچیموکو صعودی</label>
+<label><input id="hideStable" type="checkbox"/> مخفی استیبل</label>
+<span style="font-size:0.7rem;color:var(--text3);">نمایش: <span id="visibleCount">۰</span> ارز</span>
+<button id="mobFilterBtn" type="button">🎛 فیلترهای بیشتر</button></div><div class="analysis-status" id="analysisStatus"><span>موتور Swing چندتایم‌فریمی ۴ساعته/۱ساعته</span><span>در انتظار دریافت داده بازار و آغاز اسکن...</span></div>
+<div class="error-bar" id="errorBar"></div>
+<details id="feedPanel" class="feed-panel" dir="rtl">
+<summary id="feedCaption">وضعیت منابع کندل و خطاها</summary>
+<p>آخرین درخواست هر منبع، نه وضعیت کل صرافی. والکس و او‌ام‌پی‌فینکس فقط برای نمودارند.</p>
+<div id="feedSamples"></div><p id="feedPace"></p>
+<div id="feedAlerts" tabindex="0" aria-label="هشدارهای فعال نمادها"></div>
+<p>پس از سه شکست متوالی، خطا پایدار نامیده می‌شود. زمان اجرای درخواست به صف، نوع بازه و فعال بودن اسکن بستگی دارد.</p>
+</details>
+<div class="table-wrapper">
+<div class="loading" id="loadingState" style="display:block;"><div class="spinner"></div><div>در انتظار دریافت داده معتبر از نوبیتکس…</div></div>
+<div id="tableContainer" style="display:none;">
+<table>
+<thead>
+<tr>
+<th class="sortable sort-asc" data-sort="rank">#</th>
+<th class="sortable" data-sort="symbol">ارز</th>
+<th class="sortable" data-sort="price" style="text-align:left;">قیمت</th>
+<th class="sortable" data-sort="change24h" style="text-align:left;">۲۴ساعته</th>
+<th style="text-align:left;">5m</th>
+<th style="text-align:left;">15m</th>
+<th style="text-align:left;">1H</th>
+<th style="text-align:left;">4H</th>
+<th style="text-align:left;">1D</th>
+<th style="text-align:left;">ایچیموکو</th>
+<th class="sortable" data-sort="qualityScore" style="text-align:left;">همگرایی / کیفیت</th>
+<th style="text-align:left;">ورود</th>
+<th style="text-align:left;">حد ضرر</th>
+<th style="text-align:left;">هدف</th>
+<th style="text-align:left;">مقاومت</th>
+<th style="text-align:left;">اسپرد</th>
+<th style="text-align:left;">R/R</th>
+<th class="sortable" data-sort="updatedAt" style="text-align:left;">زمان محاسبه</th>
+<th style="text-align:left;">Snapshot</th>
+<th style="text-align:left;">سیگنال</th>
+</tr>
+</thead>
+<tbody id="tableBody"><tr><td colspan="20">پس از دریافت آمار زنده و تکمیل تحلیل، نمادها در این جدول نمایش داده می‌شوند.</td></tr></tbody>
+</table>
+</div>
+</div>
+</div>
+  </details>
+  <details class="home-category" id="homeGroupTools">
+    <summary><span class="home-category-icon" aria-hidden="true">🧰</span><span class="home-category-title">ابزارها، اتصال و گزارش‌ها</span><span class="home-category-desc">راهنمای داده عمومی و آزمون تاریخی</span><span class="home-category-count">ابزارها</span></summary>
+    <div class="home-category-body home-category-tools"><div class="v4-connection" id="connectionGuide">دادهٔ عمومی بازار؛ برای REST محلی در ریشه پروژه python start.py را اجرا کنید. اتصال به حساب و سفارش در این نسخه غیرفعال است.</div><details hidden inert class="ux-disclosure nbx-api-disclosure"><summary>🔐 اتصال اختیاری حساب نوبیتکس · فقط خواندنی (READ ONLY)</summary><section aria-label="اتصال خواندنی حساب نوبیتکس" id="nbxApiPanel">
+<div class="nbxApiHead">
+<div>
+<div class="nbxApiTitle">🔐 اتصال امن به حساب نوبیتکس <span style="color:#72dfaa;font-size:.7rem">(READ ONLY)</span></div>
+<div class="nbxApiSub" id="nbxApiStatusText">کلید اختصاصی هنوز در این دستگاه ثبت نشده است. برای مشاهده موجودی، اتصال خواندنی را تنظیم کنید.</div>
+</div>
+<span class="nbxApiBadge warn" id="nbxApiStatusBadge">اتصال برقرار نشده</span>
+</div>
+<div class="nbxApiActions">
+<button class="nbxApiBtn" id="nbxApiOpenBtn" type="button">افزودن / مدیریت API اختصاصی</button>
+<button class="nbxApiBtn secondary" disabled="" id="nbxApiRefreshBtn" type="button">بروزرسانی موجودی</button>
+</div>
+<div aria-live="polite" id="nbxWalletSummary"></div>
+</section></details><details class="ux-disclosure backtest-disclosure"><summary>آزمون تاریخی و اعتبارسنجی پرتفوی</summary><section class="backtest-panel portfolio-backtest-panel" aria-label="بک‌تست چندنمادی">
+  <h3>اعتبارسنجی چندنمادی روی تاریخچه محلی</h3>
+  <p class="backtest-note">حداکثر ۱۲ نماد دارای داده ذخیره‌شده؛ محاسبات مرحله‌ای و بدون توقف رابط. نتایج به طول و کیفیت کش همین دستگاه محدود است.</p>
+  <div class="v4-actions"><button id="portfolioBacktestBtn" class="refresh-btn" type="button">اجرای بک‌تست پرتفوی چندنمادی</button></div>
+  <div id="portfolioBacktestResults" aria-live="polite"></div>
+</section></details></div>
+  </details>
+</div>
+<details class="method-info"><summary>روش تحلیل و راهنمای جست‌وجو</summary>بازار اسپات بدون اهرم · زمینه: ۴ و ۱ ساعت · ماشه: ۱۵ و ۵ دقیقه. جست‌وجو مستقل از فیلترهای جدول و فقط برای بازارهای فعال تتری نوبیتکس است. سفارش خودکار ثبت نمی‌شود.</details>
+<div class="footer">نسخه ۷٫۹٫۴۰: پایش خودکار با باز کردن برنامه، ادامهٔ صف پس از تازه‌سازی بازار و تلاش برای اتصال مجدد. شروط سخت ورود حفظ شده‌اند؛ امتیازها احتمال برد نیستند و برنامه سفارش خودکار ثبت نمی‌کند.<br/>در وب، اجرای پس‌زمینه به بازماندن تب و سیاست مرورگر وابسته است. زمان‌ها در جزئیات با منطقه تهران و UTC گزارش می‌شوند.<br/><a href="https://www.tradingview.com/" rel="noreferrer" target="_blank">TradingView Lightweight Charts™ 4.2.3</a> • Copyright (c) 2024 TradingView, Inc.</div>
+</div>
+<nav id="mobileActions" aria-label="گزارش‌ها و دفتر معاملات"></nav>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal-overlay" id="detailModal" role="dialog">
+<div class="modal-box">
+<button aria-label="بستن جزئیات" class="modal-close" id="modalClose" type="button">×</button>
+<div class="modal-title" id="modalTitle">نماد انتخاب‌نشده</div>
+<div class="modal-sub" id="modalSub">پس از انتخاب نماد، اطلاعات Snapshot معتبر نمایش داده می‌شود.</div>
+<div class="tf-selectors" id="tfSelectors"></div><div class="v4-chart-options"><label><input checked="checked" id="showIchi" type="checkbox"/> ایچیموکو</label><label><input checked="checked" id="showZig" type="checkbox"/> ZigZag</label><label><input id="showFib" type="checkbox"/> فیبوناچی</label><label><input id="showPivots" type="checkbox"/> پیوت روزانه</label><label><input id="showProfile" type="checkbox"/> پروفایل حجم</label><button class="refresh-btn" id="modalRetry" type="button">دریافت مجدد نمودار</button></div><p class="v4-note">ابر با دو خط سنکو A/B و انتقال ۲۶ کندل رسم می‌شود؛ چیکو ۲۶ کندل عقب است. ضلع خط‌چین ZigZag موقت است و چرخش‌ها با تأخیر تأیید می‌شوند.</p>
+<div class="modal-chart-wrap">
+<div class="modal-chart-header">
+<span id="chartKind">📈 کندل + EMA20 + ایچیموکو + لایه‌های تحلیل</span>
+<span class="tf-label" id="chartTfLabel">در انتظار داده کندلی</span>
+</div>
+<div id="chartNotice" role="status"></div>
+<div class="modal-chart" id="modalChart"></div><div class="v4-market-layers" hidden="" id="marketLayers"></div>
+</div>
+<div id="decisionReport"></div><div id="gateInfo"></div>
+<div class="modal-grid" id="modalGrid"></div>
+<div class="fib-card" id="fibCard" style="display:none">
+<h5>📐 فیبوناچی ۱۵ دقیقه (آخرین سوینگ تأییدشده ZigZag)</h5>
+<div class="fib-grid" id="fibGrid"></div>
+</div>
+<div class="risk-card" id="riskCard" style="display:none">
+<h5>🛡️ مدیریت ریسک (با کارمزد و اسپرد)</h5>
+<div class="risk-grid" id="riskGrid"></div>
+</div>
+<div class="modal-analysis">
+<h4>🧠 تحلیل چندتایم‌فریمی + ایچیموکو</h4>
+<p id="analysisText">پس از دریافت داده معتبر، تحلیل در این بخش نمایش داده می‌شود.</p>
+<div id="signalBadge" style="margin-top:8px;">در انتظار تحلیل</div>
+<section aria-label="اعتبارسنجی تاریخی" class="backtest-panel"><h3>آزمون تاریخی محلی و مقایسه حد ضرر</h3><p class="backtest-note">نتیجه تطبیق روی کندل‌های همین نماد است. بک‌تست فقط شروط پایه ساعتی را می‌سنجد؛ در صورت کمبود تاریخچه، دریافت عمومی تلاش می‌شود. هیچ سفارشی ارسال نمی‌شود.</p><div class="v4-actions"><button class="refresh-btn" id="runBacktestBtn" type="button">اجرای بک‌تست ۱H در برابر ۴H</button><button class="refresh-btn" id="indicatorParityBtn" type="button">آزمون تطبیق اندیکاتورها</button></div><div aria-live="polite" id="historicalBacktestResults"></div><div aria-live="polite" id="indicatorParityResults"></div></section>
+<section aria-labelledby="coinDetailHeading" class="coin-detail-section"><h4 id="coinDetailHeading">جزئیات ارز به تفکیک تایم‌فریم و شاخص‌ها</h4><div id="tfDetailHost" style="margin-top:12px;"></div></section>
+</div>
+</div>
+</div>
+<script defer="" src="./vendor-lightweight-charts.js"></script>
+<script defer="" src="./trading-session-core.js"></script>
+<script defer="" src="./signal39.js"></script>
+<script defer="" src="./review.js"></script>
+<script defer="" src="./pullback.js"></script>
+<script defer="" src="./adaptive.js"></script>
+<script defer="" src="./adaptive-desk.js"></script>
+<script defer="" src="./app.js"></script>
+<script defer="" src="./pwa-register.js"></script>
+<div aria-hidden="true" id="nbxApiModal">
+<div aria-labelledby="nbxApiModalTitle" aria-modal="true" class="nbxApiDialog" role="dialog">
+<button aria-label="بستن" class="nbxApiClose" id="nbxApiCloseBtn" type="button">×</button>
+<h2 id="nbxApiModalTitle">اتصال حساب نوبیتکس با API Key</h2>
+<p>هر دو کلید عمومی و خصوصی مربوط به یک API Key را وارد کنید. برنامه ابتدا درخواست امضاشده خواندن کیف‌پول‌ها را آزمایش می‌کند و فقط پس از پاسخ موفق، اتصال را فعال و اطلاعات لازم را روی همین دستگاه ذخیره می‌کند.</p>
+<div class="nbxApiNotice">مجوز کلید در پنل نوبیتکس را فقط روی READ قرار دهید. در APK، کلیدهای API با AES-GCM رمزگذاری می‌شوند و کلید رمزنگاری در Android Keystore نگهداری می‌شود. در نسخه وب HTTPS، کلید خصوصی خام ذخیره نمی‌شود و ابتدا به کلید امضای Ed25519 غیرقابل‌استخراج Web Crypto تبدیل و در IndexedDB محلی همان مرورگر نگهداری می‌شود؛ این روش معادل Android Keystore سخت‌افزاری نیست. اتصال مستقیم وب به مجازبودن CORS از طرف نوبیتکس وابسته است. این ماژول فقط GET /users/wallets/list را اجرا می‌کند و هیچ سفارش، معامله یا برداشتی نمی‌فرستد.</div>
+<label class="nbxApiField"><span>کلید عمومی (Public Key)</span><input autocapitalize="off" autocomplete="off" id="nbxApiPublicInput" placeholder="Public Key نوبیتکس" spellcheck="false" type="password"/></label>
+<label class="nbxApiField"><span>کلید خصوصی (Private Key)</span><input autocapitalize="off" autocomplete="off" id="nbxApiPrivateInput" placeholder="Private Key نوبیتکس" spellcheck="false" type="password"/></label>
+<div aria-live="polite" id="nbxApiMessage" role="status">مجوز API در پنل نوبیتکس باید فقط READ باشد. کلیدهای عمومی و خصوصی باید متعلق به یک جفت باشند.</div>
+<div class="nbxApiModalActions">
+<button class="nbxApiBtn" id="nbxApiSaveBtn" type="button">آزمایش اتصال و ذخیره امن</button>
+<button class="nbxApiBtn secondary" id="nbxApiCancelBtn" type="button">انصراف</button>
+<button class="nbxApiBtn danger" id="nbxApiForgetBtn" style="display:none" type="button">حذف کلید از دستگاه</button>
+</div>
+</div>
+</div>
+<script src="./native-bridge.js"></script>
+<!-- No legacy account script in the public simulation build. -->
+</body></html>
